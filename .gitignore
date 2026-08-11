@@ -1,0 +1,35 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.pem
+
+# Local tooling and generated skill metadata
+.agents/
+.atl/
+skills-lock.json
+
+# Source previews and raw design inputs
+tasca-jarana-preview.html
+resources/
+
+# Legacy and currently unused visual explorations
+public/assets/closed-door.png
+public/assets/opened-door.png
+public/assets/opening-door.mp4
+public/assets/real-closed-door.png
+public/assets/test-composite-closed.png
+public/assets/door-frames/
+public/assets/jarana-img-02.png
+public/assets/jarana-img-03.png
+public/assets/jarana-img-04.png
+public/assets/jarana-img-06.png
+public/assets/jarana-img-11.png
+
+# Local editor and runtime files
+.DS_Store
+.idea/
+.vscode/
+*.log
+pnpm-lock.yaml

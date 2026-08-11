@@ -1,0 +1,235 @@
+<section class="section info" id="info" aria-labelledby="info-title" data-info-section>
+  <div class="wrap">
+    <div class="info-heading-row">
+      <div>
+        <h2 id="info-title">Ven con tiempo. <span>Quédate sin mirar el reloj.</span></h2>
+      </div>
+      <p class="info-intro">
+        Estamos en el centro de Berja, con cocina abierta a mediodía y por la noche. Si vienes en grupo, la llamada es la forma más rápida de encontrarte mesa.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="hours-block" data-info-hours>
+        <h3>Horarios de cocina y barra</h3>
+        <div class="hours-list">
+          <div class="hours-row">
+            <span>Martes — sábado</span>
+            <time>13:00 – 16:30 · 20:30 – 00:30</time>
+          </div>
+          <div class="hours-row">
+            <span>Domingo</span>
+            <time>13:00 – 17:30</time>
+          </div>
+          <div class="hours-row is-closed">
+            <span>Domingo noche</span>
+            <time>Descanso semanal</time>
+          </div>
+          <div class="hours-row is-closed">
+            <span>Lunes</span>
+            <time>Cerrado</time>
+          </div>
+        </div>
+      </div>
+
+      <div class="location-block" data-info-location>
+        <h3>En el centro de Berja</h3>
+        <address>Calle Faura, 16<br />04760 Berja, Almería</address>
+        <a
+          class="info-map-link"
+          href="https://www.google.com/maps/search/?api=1&query=Calle+Faura+16%2C+04760+Berja%2C+Almer%C3%ADa"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir ruta en Google Maps <span aria-hidden="true">↗</span>
+        </a>
+        <div class="location-contact">
+          <div>
+            <span>Teléfono</span>
+            <a href="tel:+34697494222">+34 697 494 222</a>
+          </div>
+          <div>
+            <span>Instagram</span>
+            <a href="https://www.instagram.com/tascajarana/" target="_blank" rel="noopener noreferrer">@tascajarana</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .info {
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 0;
+  }
+
+  .info-heading-row {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+  }
+
+  .info h2 {
+    max-width: 11ch;
+    margin-top: 1rem;
+    color: var(--ink);
+    font-size: clamp(2.8rem, 7vw, 5.7rem);
+    line-height: 0.95;
+  }
+
+  .info h2 span {
+    color: var(--accent-dark);
+    font-weight: 500;
+  }
+
+  .info-intro {
+    max-width: 42ch;
+    color: #554e46;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .info-grid {
+    display: grid;
+    gap: 4rem;
+    margin-top: clamp(4rem, 9vw, 8rem);
+  }
+
+  .hours-block,
+  .location-block {
+    min-width: 0;
+  }
+
+  .info h3 {
+    color: var(--ink);
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    line-height: 1;
+  }
+
+  .hours-list {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--dark-line);
+  }
+
+  .hours-row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--dark-line);
+  }
+
+  .hours-row span {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hours-row time {
+    color: var(--accent-dark);
+    font-family: var(--font-label);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .hours-row.is-closed span,
+  .hours-row.is-closed time {
+    color: #7a7167;
+  }
+
+  .location-block {
+    align-self: start;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dark-line);
+  }
+
+  .location-block address {
+    margin-top: 1.5rem;
+    color: var(--ink);
+    font-size: 1.35rem;
+    line-height: 1.4;
+  }
+
+  .info-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 40px;
+    margin-top: 1.2rem;
+    color: var(--accent-dark);
+    font-family: var(--font-label);
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--accent-dark);
+  }
+
+  .info-map-link:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .location-contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dark-line);
+  }
+
+  .location-contact div {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .location-contact span {
+    color: #7a7167;
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .location-contact a {
+    color: var(--ink);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .location-contact a:hover {
+    color: var(--accent-dark);
+  }
+
+  @media (min-width: 820px) {
+    .info-heading-row {
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.55fr);
+      gap: 3rem;
+    }
+
+    .info-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.75fr);
+      gap: clamp(3rem, 8vw, 8rem);
+    }
+  }
+
+  @media (max-width: 420px) {
+    .hours-row {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .hours-row time {
+      text-align: left;
+    }
+
+    .location-contact {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

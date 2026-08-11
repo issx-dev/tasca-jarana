@@ -1,0 +1,234 @@
+---
+---
+
+<header class="site-header" data-nav>
+  <nav class="site-nav" aria-label="Navegación principal">
+    <div class="site-nav-inner">
+      <a class="nav-brand" href="#top" aria-label="Tasca Jarana, volver al inicio">
+        <img src="/assets/logo.png" alt="Tasca Jarana" class="nav-logo-img" width="132" height="46" />
+      </a>
+
+      <div class="desktop-nav-links">
+        <a href="#about" class="nav-link">La tasca</a>
+        <a href="#menu" class="nav-link">Gastronomía</a>
+        <a href="#gallery" class="nav-link">Ambiente</a>
+        <a href="#info" class="nav-link">Visítanos</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="nav-reserve" href="#reserve">Reservar</a>
+        <details class="mobile-menu">
+          <summary>
+            <span class="menu-label">Menú</span>
+            <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+          </summary>
+          <div class="mobile-menu-panel">
+            <a href="#about">La tasca</a>
+            <a href="#menu">Gastronomía</a>
+            <a href="#gallery">Ambiente</a>
+            <a href="#info">Visítanos</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    background: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .site-nav-inner {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 clamp(1rem, 4vw, 4rem);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+
+  .nav-brand:hover {
+    opacity: 0.85;
+  }
+
+  .nav-logo-img {
+    width: 132px;
+    height: 46px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .desktop-nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.7vw, 42px);
+    margin-left: auto;
+  }
+
+  .nav-link {
+    color: var(--muted);
+    font-family: var(--font-label);
+    font-size: 0.82rem;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--accent-light);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+  }
+
+  .nav-reserve {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-reserve:hover {
+    background: var(--paper);
+  }
+
+  .mobile-menu {
+    display: none;
+    position: relative;
+  }
+
+  .mobile-menu summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--paper);
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-glyph {
+    display: grid;
+    gap: 4px;
+    width: 18px;
+  }
+
+  .menu-glyph i {
+    display: block;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-menu[open] .menu-glyph i:first-child {
+    transform: translateY(2.5px) rotate(45deg);
+  }
+
+  .mobile-menu[open] .menu-glyph i:last-child {
+    transform: translateY(-2.5px) rotate(-45deg);
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    display: grid;
+    min-width: 190px;
+    padding: 10px 0;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+  }
+
+  .mobile-menu-panel a {
+    display: block;
+    min-height: 44px;
+    padding: 12px 18px;
+    color: var(--paper);
+    font-family: var(--font-label);
+    font-size: 0.92rem;
+  }
+
+  .mobile-menu-panel a:hover {
+    background: var(--surface-soft);
+    color: var(--accent-light);
+  }
+
+  @media (max-width: 900px) {
+    .site-nav-inner {
+      min-height: 64px;
+      padding-inline: 16px;
+    }
+
+    .desktop-nav-links {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+
+    .nav-logo-img {
+      width: 114px;
+      height: 42px;
+    }
+
+    .nav-reserve {
+      padding-inline: 14px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .nav-reserve {
+      padding-inline: 11px;
+      font-size: 0.72rem;
+    }
+
+    .menu-label {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.mobile-menu-panel a').forEach((link) => {
+    link.addEventListener('click', () => {
+      const menu = link.closest('details');
+      if (menu) menu.open = false;
+    });
+  });
+</script>

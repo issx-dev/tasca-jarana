@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import HeroDoorScene from '../components/HeroDoorScene.astro';
+import About from '../components/About.astro';
+import MenuHighlights from '../components/MenuHighlights.astro';
+import Gallery from '../components/Gallery.astro';
+import Reserve from '../components/Reserve.astro';
+import InfoSection from '../components/InfoSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Tasca Jarana — Berja | Gastronomía y Copas" description="Restaurante y tasca de alta gama en el corazón de Berja. Producto fresco de mercado, vinos seleccionados y sobremesa cuidada.">
+  <Nav />
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+  <main id="main-content" tabindex="-1">
+    <HeroDoorScene />
+    <About />
+    <MenuHighlights />
+    <Gallery />
+    <Reserve />
+    <InfoSection />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import '../scripts/scroll-scenes';
+</script>
