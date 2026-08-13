@@ -13,8 +13,10 @@ const {
   image = '/assets/og-image.png',
 } = Astro.props;
 
-// Ensure leading slash for root relative path
-const imagePath = image.startsWith('/') ? image : `/${image}`;
+// WhatsApp and social crawlers REQUIRES absolute URLs (http:// or https://) for og:image
+const siteUrl = Astro.site ? Astro.site.origin : Astro.url.origin;
+const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+const imageURL = new URL(image, siteUrl).href;
 ---
 
 <!doctype html>
@@ -28,10 +30,11 @@ const imagePath = image.startsWith('/') ? image : `/${image}`;
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={imagePath} />
-    <meta property="og:image:secure_url" content={imagePath} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:secure_url" content={imageURL} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -39,9 +42,10 @@ const imagePath = image.startsWith('/') ? image : `/${image}`;
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={imagePath} />
+    <meta property="twitter:image" content={imageURL} />
 
     <link rel="icon" type="image/png" href="/assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
