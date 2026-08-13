@@ -1,0 +1,346 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const categories = [
+  {
+    id: 'mar',
+    name: 'Del mar y lonja',
+    tagline: 'Pescado y marisco fresco directo de la costa almeriense',
+    items: [
+      {
+        name: 'Pescado de lonja a la espalda',
+        description: 'Captura del día al horno con aceite de oliva virgen extra, ajo tierno y guindilla dulce.',
+        price: 'S/M',
+        tag: 'Frescura diaria',
+      },
+      {
+        name: 'Gambón de la costa a la sal',
+        description: 'Marisco fresco con el punto exacto de cocción para mantener la dulzura natural del mar.',
+        price: '18,50 €',
+        tag: 'Plato estrella',
+      },
+      {
+        name: 'Chanquetes fritos con limón',
+        description: 'Pesca del día crujiente y dorada al punto de sal marina, servidos con limón de la tierra.',
+        price: '14,50 €',
+        tag: 'Clásico',
+      },
+      {
+        name: 'Pulpo a la brasa con parmentier',
+        description: 'Patata al carbón, aceite de pimentón de la Vera ahumado y sal Maldon en escamas.',
+        price: '21,00 €',
+        tag: 'Recomendado',
+      },
+      {
+        name: 'Calamares de potera a la andaluza',
+        description: 'Calamar fresco harinado a la piedra y frito en aceite de oliva limpísimo.',
+        price: '16,50 €',
+        tag: 'De temporada',
+      },
+    ],
+  },
+  {
+    id: 'tierra',
+    name: 'De la barra y tierra',
+    tagline: 'Raciones tradicionales, carnes maduradas y tostas pensadas para compartir',
+    items: [
+      {
+        name: 'Alcachofas confitadas con jamón ibérico',
+        description: 'Flores de alcachofa confitadas a baja temperatura con crujiente 100% ibérico de bellota.',
+        price: '15,50 €',
+        tag: 'Entrante',
+      },
+      {
+        name: 'Solomillo de vaca vieja madurada',
+        description: 'Corte noble trinchado al carbón con guarnición de pimientos de Padrón y escamas de sal.',
+        price: '24,00 €',
+        tag: 'Carnes',
+      },
+      {
+        name: 'Tabla de quesos artesanales de la Alpujarra',
+        description: 'Selección curada de leche de cabra y oveja alpujarreña con mermelada casera de higos.',
+        price: '16,00 €',
+        tag: 'Para compartir',
+      },
+      {
+        name: 'Tosta de lomo en manteca y jamón',
+        description: 'Pan de pueblo tostado al sarmiento, lomo confitado casero, patatas de la casa y AOVE.',
+        price: '12,00 €',
+        tag: 'Especialidad',
+      },
+      {
+        name: 'Croquetas cremosas de jamón de bellota',
+        description: 'Elaboradas diariamente con leche fresca de granja y un empanado crujiente sin grasa.',
+        price: '11,50 €',
+        tag: 'Casero',
+      },
+    ],
+  },
+  {
+    id: 'bodega',
+    name: 'Cerveza y bodega',
+    tagline: 'La caña tirada con precisión y vinos seleccionados de pequeñas bodegas',
+    items: [
+      {
+        name: 'Caña bien tirada de grifo',
+        description: 'Servida helada en copa de cristal fino con crema perfecta.',
+        price: '2,50 €',
+        tag: 'De grifo',
+      },
+      {
+        name: 'Vino tinto / blanco de la Contraviesa',
+        description: 'Caldos locales de autor con carácter alpujarreño para acompañar el tapeo.',
+        price: 'Copa 3,80 € / Botella 22,00 €',
+        tag: 'Bodega',
+      },
+      {
+        name: 'Cerveza artesana de Almería',
+        description: 'Selección rotativa de microcervecerías locales.',
+        price: '4,20 €',
+        tag: 'Artesana',
+      },
+      {
+        name: 'Vermut de barril reserva',
+        description: 'Macerado con botánicos autóctonos, servido con hielo, naranja y oliva gordal.',
+        price: '3,50 €',
+        tag: 'Aperitivo',
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="La Carta & Gastronomía — Tasca Jarana Berja"
+  description="Consulta la carta completa de Tasca Jarana en Berja: marisco fresco de lonja, carnes a la brasa, raciones de la Alpujarra y selección de vinos."
+>
+  <Nav />
+
+  <main id="main-content" class="menu-page">
+    <header class="menu-hero">
+      <div class="wrap">
+        <p class="section-kicker">Gastronomía y Copas</p>
+        <h1>La Carta <em>de Jarana</em></h1>
+        <p class="menu-hero-subtext">
+          Producto fresco de mercado, raciones pensadas para compartir al centro y una bodega seleccionada con cariño. La propuesta cambia al ritmo de lo que nos da la tierra y la mar de Almería.
+        </p>
+
+        <nav class="menu-nav-tabs" aria-label="Categorías del menú">
+          {categories.map((cat) => (
+            <a href={`#${cat.id}`} class="tab-link">{cat.name}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <div class="menu-body wrap">
+      {categories.map((cat) => (
+        <section class="menu-section" id={cat.id}>
+          <div class="section-header">
+            <h2>{cat.name}</h2>
+            <p>{cat.tagline}</p>
+          </div>
+
+          <div class="menu-grid">
+            {cat.items.map((item) => (
+              <article class="menu-card">
+                <div class="menu-card-top">
+                  <h3>{item.name}</h3>
+                  <span class="price">{item.price}</span>
+                </div>
+                <p class="description">{item.description}</p>
+                <span class="tag">{item.tag}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <footer class="menu-footer-cta">
+        <h3>¿Te reservamos mesa?</h3>
+        <p>Asegura tu sitio en la barra o en nuestras mesas interiores.</p>
+        <div class="cta-actions">
+          <a class="btn-primary" href="/#reserve">Reservar mesa</a>
+          <a class="text-link" href="tel:+34697494222">Llamar: +34 697 494 222</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .menu-page {
+    background: var(--ink);
+    padding-bottom: clamp(4rem, 8vw, 8rem);
+  }
+
+  .menu-hero {
+    padding-top: clamp(3rem, 6vw, 6rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+
+  .menu-hero h1 {
+    margin-top: 0.8rem;
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: 0.95;
+  }
+
+  .menu-hero h1 em {
+    color: var(--accent-light);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .menu-hero-subtext {
+    max-width: 60ch;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.6;
+  }
+
+  .menu-nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .tab-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--line-strong);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-label);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .tab-link:hover {
+    border-color: var(--accent-light);
+    color: var(--accent-light);
+  }
+
+  .menu-body {
+    display: grid;
+    gap: clamp(4rem, 8vw, 7rem);
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .menu-section {
+    scroll-margin-top: 90px;
+  }
+
+  .section-header {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .section-header h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1;
+  }
+
+  .section-header p {
+    margin-top: 0.4rem;
+    color: var(--stone);
+    font-size: 0.95rem;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .menu-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .menu-card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+
+  .menu-card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .menu-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  .menu-card .price {
+    flex: 0 0 auto;
+    color: var(--accent-light);
+    font-family: var(--font-label);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .menu-card .description {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .menu-card .tag {
+    margin-top: auto;
+    padding-top: 1.1rem;
+    color: var(--stone);
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .menu-footer-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: clamp(2.5rem, 5vw, 4.5rem) 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+  }
+
+  .menu-footer-cta h3 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .menu-footer-cta p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+</style>

@@ -89,56 +89,41 @@ const reveal = (
 const setupHero = (isDesktop: boolean) => {
   const heroScroll = document.querySelector<HTMLElement>('[data-hero-scroll]');
   const heroStage = document.querySelector<HTMLElement>('[data-hero-stage]');
-  const doorBg = document.querySelector<HTMLElement>('[data-door-bg]');
+  const doorFrame = document.querySelector<HTMLElement>('[data-door-frame]');
   const doorLeft = document.querySelector<HTMLElement>('[data-door-left]');
   const doorRight = document.querySelector<HTMLElement>('[data-door-right]');
   const ambient = document.querySelector<HTMLElement>('[data-door-ambient]');
   const cue = document.querySelector<HTMLElement>('[data-hero-cue]');
   const copy = document.querySelector<HTMLElement>('[data-hero-copy]');
+  const header = document.querySelector<HTMLElement>('.site-header');
 
-  if (!heroScroll || !heroStage || !doorLeft || !doorRight) return;
+  if (!heroScroll || !heroStage || !doorFrame || !doorLeft || !doorRight) return;
+
+  const headerHeight = header?.offsetHeight ?? 0;
 
   gsap.set(doorLeft, { transformOrigin: 'left center', rotateY: 0, opacity: 1 });
   gsap.set(doorRight, { transformOrigin: 'right center', rotateY: 0, opacity: 1 });
 
-  if (isDesktop) {
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: heroScroll,
-        pin: heroStage,
-        start: 'top top',
-        end: '+=95%',
-        scrub: 0.8,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      },
-    });
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: heroScroll,
+      pin: heroStage,
+      start: () => `top ${headerHeight}px`,
+      end: () => `+=${Math.round(Math.max(heroStage.offsetHeight, window.innerHeight * (isDesktop ? 0.95 : 0.75)))}`,
+      scrub: isDesktop ? 0.8 : 0.45,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  });
 
-    timeline
-      .to(cue, { autoAlpha: 0, y: 10, ease: 'none' }, 0)
-      .to(doorLeft, { rotateY: -78, ease: 'none' }, 0.12)
-      .to(doorRight, { rotateY: 78, ease: 'none' }, 0.12)
-      .to(doorBg, { scale: 1.08, ease: 'none' }, 0.12)
-      .to(ambient, { opacity: 0.72, ease: 'none' }, 0.2);
+  timeline
+    .to(cue, { autoAlpha: 0, y: 10, ease: 'none' }, 0)
+    .to(doorLeft, { rotateY: -78, ease: 'none' }, 0.12)
+    .to(doorRight, { rotateY: 78, ease: 'none' }, 0.12)
+    .to(doorFrame, { scale: isDesktop ? 1.06 : 1.02, ease: 'none' }, 0.12)
+    .to(ambient, { opacity: 0.72, ease: 'none' }, 0.2);
 
-    reveal(copy, { autoAlpha: 0, y: 42 }, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out' });
-    return;
-  }
-
-  const mobileDoorTrigger = {
-    trigger: heroStage,
-    start: 'top top',
-    end: 'bottom top',
-    scrub: 0.45,
-    invalidateOnRefresh: true,
-  };
-
-  gsap.to(doorLeft, { rotateY: -62, ease: 'none', scrollTrigger: mobileDoorTrigger });
-  gsap.to(doorRight, { rotateY: 62, ease: 'none', scrollTrigger: mobileDoorTrigger });
-  gsap.to(doorBg, { scale: 1.04, ease: 'none', scrollTrigger: mobileDoorTrigger });
-  gsap.to(ambient, { opacity: 0.76, ease: 'none', scrollTrigger: mobileDoorTrigger });
-
-  reveal(copy, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' });
+  reveal(copy, { autoAlpha: 0, y: isDesktop ? 42 : 24 }, { autoAlpha: 1, y: 0, duration: isDesktop ? 0.75 : 0.55, ease: isDesktop ? 'power3.out' : 'power2.out' });
 };
 
 const setupAbout = (isDesktop: boolean) => {
@@ -224,7 +209,7 @@ const setupGallery = (isDesktop: boolean) => {
       );
     }
 
-    if (image) {
+    if (isDesktop && image) {
       gsap.to(image, {
         yPercent: isDesktop ? -8 : -3,
         ease: 'none',
@@ -316,8 +301,8 @@ export const initScrollScenes = () => {
       const isReduced = Boolean(conditions.reduced);
 
       if (isReduced) {
-        gsap.set('[data-door-left]', { rotateY: -72, transformOrigin: 'left center' });
-        gsap.set('[data-door-right]', { rotateY: 72, transformOrigin: 'right center' });
+        gsap.set('[data-door-left]', { rotateY: -78, transformOrigin: 'left center' });
+        gsap.set('[data-door-right]', { rotateY: 78, transformOrigin: 'right center' });
         gsap.set('[data-door-ambient]', { opacity: 0.72 });
         gsap.set('[data-hero-cue] .scroll-line', { animation: 'none' });
         return;

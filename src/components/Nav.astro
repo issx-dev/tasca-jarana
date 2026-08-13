@@ -1,38 +1,72 @@
----
----
-
 <header class="site-header" data-nav>
   <nav class="site-nav" aria-label="Navegación principal">
     <div class="site-nav-inner">
-      <a class="nav-brand" href="#top" aria-label="Tasca Jarana, volver al inicio">
+      <a class="nav-brand" href="/#top" aria-label="Tasca Jarana, volver al inicio">
         <img src="/assets/logo.png" alt="Tasca Jarana" class="nav-logo-img" width="132" height="46" />
       </a>
 
       <div class="desktop-nav-links">
-        <a href="#about" class="nav-link">La tasca</a>
-        <a href="#menu" class="nav-link">Gastronomía</a>
-        <a href="#gallery" class="nav-link">Ambiente</a>
-        <a href="#info" class="nav-link">Visítanos</a>
+        <a href="/#about" class="nav-link">La tasca</a>
+        <a href="/menu" class="nav-link">Carta</a>
+        <a href="/#gallery" class="nav-link">Ambiente</a>
+        <a href="/#info" class="nav-link">Visítanos</a>
       </div>
 
       <div class="nav-actions">
         <a class="nav-reserve" href="#reserve">Reservar</a>
-        <details class="mobile-menu">
-          <summary>
-            <span class="menu-label">Menú</span>
-            <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
-          </summary>
-          <div class="mobile-menu-panel">
-            <a href="#about">La tasca</a>
-            <a href="#menu">Gastronomía</a>
-            <a href="#gallery">Ambiente</a>
-            <a href="#info">Visítanos</a>
-          </div>
-        </details>
+        <button class="mobile-menu-toggle" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mobile-navigation">
+          <span class="menu-label">Menú</span>
+          <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+        </button>
       </div>
     </div>
   </nav>
 </header>
+
+<div
+  class="mobile-menu-drawer"
+  id="mobile-navigation"
+  data-mobile-menu
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-labelledby="mobile-menu-title"
+  hidden
+>
+  <button class="mobile-menu-scrim" type="button" data-mobile-menu-close aria-label="Cerrar menú"></button>
+  <aside class="mobile-menu-panel">
+    <div class="mobile-menu-header">
+      <div>
+        <p class="mobile-menu-kicker">Explora Jarana</p>
+        <h2 id="mobile-menu-title">Entra, mira, quédate.</h2>
+      </div>
+      <button class="mobile-menu-close" type="button" data-mobile-menu-close aria-label="Cerrar menú">
+        <span aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu-links" aria-label="Navegación móvil">
+      <a href="/#about"><span>01</span><strong>La tasca</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/menu"><span>02</span><strong>Carta</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/#gallery"><span>03</span><strong>Ambiente</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/#info"><span>04</span><strong>Visítanos</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+    </nav>
+
+    <div class="mobile-menu-footer">
+      <a href="tel:+34697494222">+34 697 494 222</a>
+      <span>Berja · Almería</span>
+    </div>
+  </aside>
+</div>
+
+<noscript>
+  <nav class="mobile-menu-noscript" aria-label="Navegación alternativa">
+    <a href="#about">La tasca</a>
+    <a href="/menu">Carta</a>
+    <a href="#gallery">Ambiente</a>
+    <a href="#info">Visítanos</a>
+  </nav>
+</noscript>
 
 <style>
   .site-header {
@@ -119,27 +153,20 @@
     background: var(--paper);
   }
 
-  .mobile-menu {
+  .mobile-menu-toggle {
     display: none;
-    position: relative;
-  }
-
-  .mobile-menu summary {
-    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     min-width: 44px;
     min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--paper);
     font-family: var(--font-label);
     font-size: 0.78rem;
-    list-style: none;
     cursor: pointer;
-  }
-
-  .mobile-menu summary::-webkit-details-marker {
-    display: none;
   }
 
   .menu-glyph {
@@ -155,37 +182,194 @@
     transition: transform 0.2s ease;
   }
 
-  .mobile-menu[open] .menu-glyph i:first-child {
+  .mobile-menu-toggle[aria-expanded="true"] .menu-glyph i:first-child {
     transform: translateY(2.5px) rotate(45deg);
   }
 
-  .mobile-menu[open] .menu-glyph i:last-child {
+  .mobile-menu-toggle[aria-expanded="true"] .menu-glyph i:last-child {
     transform: translateY(-2.5px) rotate(-45deg);
   }
 
-  .mobile-menu-panel {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
+  .mobile-menu-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100dvh;
     display: grid;
-    min-width: 190px;
-    padding: 10px 0;
+    justify-items: end;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s var(--ease-out), visibility 0s linear 0.22s;
+  }
+
+  .mobile-menu-drawer.is-visible {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.22s var(--ease-out), visibility 0s linear 0s;
+  }
+
+  .mobile-menu-scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(10, 9, 7, 0.72);
+    cursor: pointer;
+  }
+
+  .mobile-menu-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(88vw, 380px);
+    height: 100dvh;
+    padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
     background: var(--surface);
-    border: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line-strong);
+    transform: translateX(12px);
+    opacity: 0;
+    transition: transform 0.22s var(--ease-out), opacity 0.22s var(--ease-out);
+    overflow-y: auto;
   }
 
-  .mobile-menu-panel a {
-    display: block;
-    min-height: 44px;
-    padding: 12px 18px;
-    color: var(--paper);
-    font-family: var(--font-label);
-    font-size: 0.92rem;
+  .mobile-menu-drawer.is-visible .mobile-menu-panel {
+    transform: translateX(0);
+    opacity: 1;
   }
 
-  .mobile-menu-panel a:hover {
-    background: var(--surface-soft);
+  .mobile-menu-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .mobile-menu-kicker {
     color: var(--accent-light);
+    font-family: var(--font-label);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu-header h2 {
+    max-width: 9ch;
+    margin-top: 0.8rem;
+    font-size: clamp(2.3rem, 11vw, 3.6rem);
+    line-height: 0.94;
+  }
+
+  .mobile-menu-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-out);
+  }
+
+  .mobile-menu-close:active {
+    transform: scale(0.95);
+  }
+
+  .mobile-menu-close span {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-menu-close i {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .mobile-menu-close i:first-child {
+    transform: rotate(45deg);
+  }
+
+  .mobile-menu-close i:last-child {
+    transform: rotate(-45deg);
+  }
+
+  .mobile-menu-links {
+    display: grid;
+    margin-top: 1.5rem;
+  }
+
+  .mobile-menu-links a {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 66px;
+    border-bottom: 1px solid var(--line);
+    color: var(--paper);
+    transition: color 0.16s ease, transform 0.16s ease;
+  }
+
+  .mobile-menu-links a:hover,
+  .mobile-menu-links a:focus-visible {
+    transform: translateX(0.35rem);
+    color: var(--accent-light);
+  }
+
+  .mobile-menu-links a:active {
+    transform: scale(0.98);
+  }
+
+  .mobile-menu-links a > span {
+    color: var(--accent-light);
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .mobile-menu-links strong {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 500;
+  }
+
+  .mobile-menu-links .arrow-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .mobile-menu-footer {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 2rem;
+    color: var(--muted);
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+  }
+
+  .mobile-menu-footer a {
+    color: var(--paper);
+    font-size: 1rem;
+  }
+
+  .mobile-menu-noscript {
+    display: none;
   }
 
   @media (max-width: 900px) {
@@ -198,8 +382,8 @@
       display: none;
     }
 
-    .mobile-menu {
-      display: block;
+    .mobile-menu-toggle {
+      display: inline-flex;
     }
 
     .nav-logo-img {
@@ -222,13 +406,95 @@
       display: none;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu-drawer,
+    .mobile-menu-panel,
+    .mobile-menu-links a {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLAnchorElement>('.mobile-menu-panel a').forEach((link) => {
-    link.addEventListener('click', () => {
-      const menu = link.closest('details');
-      if (menu) menu.open = false;
+  const drawer = document.querySelector<HTMLDivElement>('[data-mobile-menu]');
+  const toggle = document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
+  const closeButtons = drawer?.querySelectorAll<HTMLButtonElement>('[data-mobile-menu-close]');
+  const drawerLinks = drawer?.querySelectorAll<HTMLAnchorElement>('.mobile-menu-links a');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let closeTimer: number | undefined;
+  let previousBodyOverflow = '';
+
+  if (drawer && toggle) {
+    const closeDrawer = () => {
+      if (drawer.hidden) return;
+
+      drawer.classList.remove('is-visible');
+      toggle.setAttribute('aria-expanded', 'false');
+
+      const finish = () => {
+        drawer.hidden = true;
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = previousBodyOverflow;
+        toggle.focus();
+      };
+
+      if (reduceMotion) {
+        finish();
+      } else {
+        window.clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(finish, 220);
+      }
+    };
+
+    const openDrawer = () => {
+      window.clearTimeout(closeTimer);
+      drawer.hidden = false;
+      drawer.setAttribute('aria-hidden', 'false');
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      toggle.setAttribute('aria-expanded', 'true');
+
+      // Double RAF ensures the element has layout before adding opacity/transform classes
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          drawer.classList.add('is-visible');
+          drawer.querySelector<HTMLButtonElement>('.mobile-menu-close')?.focus();
+        });
+      });
+    };
+
+    toggle.addEventListener('click', () => {
+      if (!drawer.hidden) closeDrawer();
+      else openDrawer();
     });
-  });
+
+    closeButtons?.forEach((button) => button.addEventListener('click', closeDrawer));
+    drawerLinks?.forEach((link) => link.addEventListener('click', closeDrawer));
+
+    document.addEventListener('keydown', (event) => {
+      if (drawer.hidden) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDrawer();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusable = [...drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
 </script>

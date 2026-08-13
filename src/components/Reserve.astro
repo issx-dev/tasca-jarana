@@ -16,7 +16,7 @@
             <span>Por teléfono</span>
             <strong>+34 697 494 222</strong>
           </span>
-          <span class="reserve-action-arrow" aria-hidden="true">↗</span>
+          <svg class="arrow-icon reserve-action-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg>
         </a>
         <a
           class="reserve-action reserve-action-light"
@@ -29,7 +29,7 @@
             <span>Por WhatsApp</span>
             <strong>Escribir al equipo</strong>
           </span>
-          <span class="reserve-action-arrow" aria-hidden="true">↗</span>
+          <svg class="arrow-icon reserve-action-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg>
         </a>
       </div>
     </div>
@@ -43,7 +43,7 @@
           href="https://www.google.com/maps/search/?api=1&query=Calle+Faura+16%2C+04760+Berja%2C+Almer%C3%ADa"
           target="_blank"
           rel="noopener noreferrer"
-        >Cómo llegar en Google Maps <span aria-hidden="true">↗</span></a>
+        >Cómo llegar en Google Maps <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
       </div>
       <div class="reserve-detail">
         <span class="reserve-detail-label">Horario para reservas</span>
@@ -84,14 +84,14 @@
   }
 
   .reserve h2 span {
-    color: var(--paper);
+    color: var(--ink);
     font-weight: 500;
   }
 
   .reserve-intro > p:last-child {
     max-width: 42ch;
     margin-top: 1.5rem;
-    color: #3c251b;
+    color: #2d1a12;
     font-size: 1.08rem;
     line-height: 1.6;
   }
@@ -117,11 +117,12 @@
   }
 
   .reserve-action-dark {
-    color: var(--paper);
+    color: var(--ink);
   }
 
   .reserve-action-dark:hover {
     background: var(--ink);
+    color: var(--paper);
   }
 
   .reserve-action-light {
@@ -182,7 +183,7 @@
   }
 
   .reserve-detail-label {
-    color: #4c2d20;
+    color: #2d1a12;
     font-family: var(--font-label);
     font-size: 0.76rem;
     font-weight: 700;
@@ -217,7 +218,7 @@
 
   .reserve-detail-note {
     max-width: 28ch;
-    color: #4c2d20;
+    color: #2d1a12;
     font-size: 0.86rem;
     line-height: 1.45;
   }
