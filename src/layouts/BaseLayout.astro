@@ -13,8 +13,8 @@ const {
   image = '/assets/og-image.png',
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
-const imageURL = new URL(image, Astro.site || Astro.url.origin);
+// Ensure leading slash for root relative path
+const imagePath = image.startsWith('/') ? image : `/${image}`;
 ---
 
 <!doctype html>
@@ -28,20 +28,20 @@ const imageURL = new URL(image, Astro.site || Astro.url.origin);
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={imageURL} />
+    <meta property="og:image" content={imagePath} />
+    <meta property="og:image:secure_url" content={imagePath} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Tasca Jarana logo en Berja" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={imageURL} />
+    <meta property="twitter:image" content={imagePath} />
 
     <link rel="icon" type="image/png" href="/assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
