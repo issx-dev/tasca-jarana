@@ -13,10 +13,14 @@ const {
   image = '/assets/og-image.png',
 } = Astro.props;
 
-// WhatsApp and social crawlers REQUIRES absolute URLs (http:// or https://) for og:image
+// WhatsApp and social scrapers require absolute http(s) URLs.
+// Priority: 1. Astro.site (if set in astro.config), 2. Astro.url.origin
 const siteUrl = Astro.site ? Astro.site.origin : Astro.url.origin;
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
-const imageURL = new URL(image, siteUrl).href;
+
+// Ensure absolute URL for image
+const imagePath = image.startsWith('/') ? image : `/${image}`;
+const imageURL = new URL(imagePath, siteUrl).href;
 ---
 
 <!doctype html>
@@ -34,18 +38,19 @@ const imageURL = new URL(image, siteUrl).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
+    <meta property="og:image:url" content={imageURL} />
     <meta property="og:image:secure_url" content={imageURL} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tasca Jarana logo en Berja" />
+    <meta property="og:image:alt" content="Tasca Jarana en Berja" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={imageURL} />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
 
     <link rel="icon" type="image/png" href="/assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
