@@ -1,51 +1,83 @@
 <section class="section about" id="about" aria-labelledby="about-title">
+  <!-- Kinetic Marquee Ticker -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span>✦ PRODUCTO FRESCO DE LONJA</span>
+      <span>✦ CAÑAS BRUTUS BIEN TIRADAS</span>
+      <span>✦ TAPAS DE MERCADO</span>
+      <span>✦ SOBREMESA SIN RELOJ</span>
+      <span>✦ EN EL CORAZÓN DE BERJA</span>
+      <span>✦ COCINA SINCERA</span>
+      <span>✦ PRODUCTO FRESCO DE LONJA</span>
+      <span>✦ CAÑAS BRUTUS BIEN TIRADAS</span>
+      <span>✦ TAPAS DE MERCADO</span>
+      <span>✦ SOBREMESA SIN RELOJ</span>
+      <span>✦ EN EL CORAZÓN DE BERJA</span>
+      <span>✦ COCINA SINCERA</span>
+    </div>
+  </div>
+
   <div class="wrap about-layout">
     <div class="about-media" data-about-media>
       <figure class="about-main-figure">
         <img
-          src="/assets/jarana-img-01.png"
-          alt="Cocinero de Jarana sosteniendo pescado fresco de lonja"
-          width="322"
-          height="422"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>Producto fresco, sin rodeos.</figcaption>
-      </figure>
-      <figure class="about-detail-figure" data-about-detail>
-        <img
           src="/assets/jarana-img-08.png"
-          alt="Parte del equipo de Tasca Jarana en el local"
+          alt="El equipo y dueños de Tasca Jarana en el local con las paredes de corcho"
+          class="editorial-photo"
           width="705"
           height="953"
           loading="lazy"
           decoding="async"
         />
+        <figcaption>La casa: equipo, corchos e identidad almeriense.</figcaption>
+      </figure>
+      <figure class="about-detail-figure" data-about-detail>
+        <img
+          src="/assets/jarana-img-01.png"
+          alt="Cocinero de Jarana con pescado fresco de lonja"
+          class="editorial-photo"
+          width="322"
+          height="422"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="detail-badge">
+          <span>Lonja de Almería</span>
+        </div>
       </figure>
     </div>
 
     <div class="about-content" data-about-content>
-      <p class="section-kicker">La casa</p>
+      <p class="section-kicker">01 / La Casa</p>
       <h2 id="about-title">En Jarana no existe la prisa. <span>La mesa es el destino.</span></h2>
       <p class="about-lede">
-        Una tasca de Berja para comer bien, pedir otra ronda y dejar que la sobremesa encuentre su propio ritmo.
+        No somos un restaurante de etiqueta ni una franquicia en serie. Somos una tasca de las de siempre en el corazón de Berja: para comer con ganas, pedir otra ronda y dejar que la sobremesa fluya.
       </p>
       <p class="about-body">
-        Trabajamos con producto de mercado y de la lonja almeriense. La cocina es directa, la barra cercana y cada plato está pensado para compartirlo sin ceremonia.
+        Trabajamos mano a mano con la lonja almeriense y los puestos locales. Nuestra cocina es directa, la barra viva y cada ración está pensada para compartirla al centro sin ceremonias.
       </p>
 
-      <div class="about-facts" aria-label="Lo que define a Jarana">
-        <div class="about-fact">
-          <strong>Mercado</strong>
-          <span>Producto que cambia con el día</span>
+      <div class="about-pillars" aria-label="Lo que define a Jarana">
+        <div class="pillar-card">
+          <span class="pillar-icon">🐟</span>
+          <div>
+            <strong>Lonja Diaria</strong>
+            <p>Pescado fresco del día directo de la costa almeriense.</p>
+          </div>
         </div>
-        <div class="about-fact">
-          <strong>Barra</strong>
-          <span>Cerveza bien tirada y copas cuidadas</span>
+        <div class="pillar-card">
+          <span class="pillar-icon">🍺</span>
+          <div>
+            <strong>Cerveza Brutus &amp; Bodega</strong>
+            <p>Cañas heladas y vinos seleccionados de la Contraviesa.</p>
+          </div>
         </div>
-        <div class="about-fact">
-          <strong>Berja</strong>
-          <span>Una casa de siempre, a nuestra manera</span>
+        <div class="pillar-card">
+          <span class="pillar-icon">🍷</span>
+          <div>
+            <strong>Sobremesas Largas</strong>
+            <p>Paredes de corcho, luz cálida y tertulia sin hora límite.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -54,56 +86,119 @@
 
 <style>
   .about {
-    background: var(--paper);
-    color: var(--ink);
-    border-top: 0;
+    position: relative;
+    background: var(--surface);
+    color: var(--paper);
+    border-top: 1px solid var(--line);
+    padding-top: 0;
+    overflow: hidden;
+  }
+
+  /* Marquee Ticker */
+  .ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface-elevated);
+    border-bottom: 1px solid var(--line-strong);
+    padding: 0.9rem 0;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-flex;
+    gap: 2.5rem;
+    animation: marquee 32s linear infinite;
+    font-family: var(--font-label);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--accent-light);
+    text-transform: uppercase;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
   }
 
   .about-layout {
     display: grid;
-    gap: clamp(4rem, 9vw, 9rem);
+    gap: clamp(3.5rem, 8vw, 8rem);
     align-items: center;
+    padding-top: clamp(4rem, 8vw, 7rem);
   }
 
   .about-media {
     position: relative;
-    width: min(100%, 620px);
-    padding-bottom: 4rem;
+    width: min(100%, 580px);
+    padding-bottom: 3.5rem;
   }
 
   .about-main-figure {
     width: 86%;
-  }
-
-  .about-main-figure img,
-  .about-detail-figure img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--line-strong);
   }
 
   .about-main-figure img {
-    aspect-ratio: 0.76;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 0.78;
   }
 
   .about-main-figure figcaption {
-    margin-top: 0.7rem;
-    color: var(--accent-dark);
+    padding: 0.9rem 1.2rem;
+    background: var(--surface-elevated);
+    color: var(--paper-deep);
     font-family: var(--font-label);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    border-top: 1px solid var(--line);
   }
 
   .about-detail-figure {
     position: absolute;
     right: 0;
     bottom: 0;
-    width: 45%;
-    border: 8px solid var(--paper);
+    width: 48%;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 25px rgba(217, 155, 67, 0.15);
+    border: 2px solid var(--accent);
   }
 
   .about-detail-figure img {
-    aspect-ratio: 0.74;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 0.75;
+  }
+
+  .detail-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 6px 10px;
+    background: rgba(12, 10, 8, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 4px;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+
+  .detail-badge span {
+    color: var(--accent-light);
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .about-content {
@@ -111,79 +206,103 @@
   }
 
   .about .section-kicker {
-    color: var(--accent-dark);
+    color: var(--accent-light);
   }
 
   .about h2 {
-    max-width: 12ch;
+    max-width: 13ch;
     margin-top: 1rem;
-    color: var(--ink);
-    font-size: clamp(2.8rem, 7vw, 5.7rem);
-    line-height: 0.97;
+    color: var(--paper);
+    font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+    line-height: 0.96;
   }
 
   .about h2 span {
-    color: var(--accent-dark);
-    font-weight: 500;
+    color: var(--accent-light);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-weight: 400;
   }
 
   .about-lede {
-    max-width: 40ch;
-    margin-top: 2rem;
-    color: var(--ink);
-    font-size: clamp(1.2rem, 2.3vw, 1.55rem);
-    line-height: 1.4;
+    max-width: 42ch;
+    margin-top: 1.8rem;
+    color: var(--paper);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    line-height: 1.5;
   }
 
   .about-body {
-    max-width: 55ch;
+    max-width: 52ch;
     margin-top: 1.2rem;
-    color: #554e46;
-    font-size: 1rem;
+    color: var(--muted);
+    font-size: 0.98rem;
     line-height: 1.7;
   }
 
-  .about-facts {
+  .about-pillars {
     display: grid;
-    gap: 0;
-    margin-top: 2.5rem;
-    border-top: 1px solid var(--dark-line);
-  }
-
-  .about-fact {
-    display: grid;
-    grid-template-columns: minmax(5rem, 0.35fr) minmax(0, 1fr);
     gap: 1rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--dark-line);
+    margin-top: 2.5rem;
   }
 
-  .about-fact strong {
-    color: var(--accent-dark);
+  .pillar-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.2rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pillar-card:hover {
+    border-color: var(--line-strong);
+    transform: translateX(4px);
+  }
+
+  .pillar-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .pillar-card strong {
+    display: block;
+    color: var(--accent-light);
     font-family: var(--font-label);
     font-size: 0.82rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
-  .about-fact span {
-    color: #554e46;
-    font-size: 0.9rem;
+  .pillar-card p {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
   }
 
-  @media (min-width: 800px) {
+  @media (min-width: 820px) {
     .about-layout {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     }
   }
 
-  @media (max-width: 420px) {
-    .about-detail-figure {
-      border-width: 5px;
+  @media (max-width: 480px) {
+    .about-media {
+      padding-bottom: 2.5rem;
     }
+    .about-detail-figure {
+      width: 55%;
+    }
+  }
 
-    .about-fact {
-      grid-template-columns: 1fr;
-      gap: 0.2rem;
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
     }
   }
 </style>
+

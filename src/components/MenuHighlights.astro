@@ -1,87 +1,170 @@
 ---
-const featuredDishes = [
+const blackboardDishes = [
   {
+    id: 'chanquetes',
     name: 'Chanquetes fritos con limón',
-    category: 'Pescaito de lonja',
+    category: 'lonja',
+    categoryLabel: 'Pescado de Lonja',
+    tag: 'Crujiente del día',
     price: '14,50 €',
-    description: 'Pesca del día crujiente y dorada al punto de sal, servida con limón fresco de la tierra.',
+    description: 'Pesca del día frita en AOVE limpísimo con su punto justo de sal marina y limón de la huerta.',
     image: '/assets/jarana-img-10.png',
   },
   {
+    id: 'pulpo',
     name: 'Pulpo a la brasa con parmentier',
-    category: 'Del mar y lonja',
+    category: 'brasas',
+    categoryLabel: 'Del Mar y Brasa',
+    tag: 'Especialidad',
     price: '21,00 €',
-    description: 'Patata al carbón, aceite de pimentón de la Vera ahumado y sal Maldon en escamas.',
+    description: 'Pata de pulpo tostada al carbón sobre crema de patata ahumada y aceite de pimentón de la Vera.',
     image: '/assets/jarana-img-13.png',
   },
   {
+    id: 'tosta-lomo',
     name: 'Tosta de lomo en manteca y jamón',
-    category: 'De la barra',
+    category: 'barra',
+    categoryLabel: 'De la Barra',
+    tag: 'Ración de la Casa',
     price: '12,00 €',
-    description: 'Pan de pueblo tostado al sarmiento, lomo confitado casero, patatas de la casa y AOVE.',
+    description: 'Pan de pueblo tostado al sarmiento con lomo confitado casero, patatas de la casa y jamón.',
     image: '/assets/jarana-img-12.png',
+  },
+  {
+    id: 'ensaladilla',
+    name: 'Ensaladilla marinera Jarana',
+    category: 'barra',
+    categoryLabel: 'De la Barra',
+    tag: 'Tapeo Clásico',
+    price: '8,50 €',
+    description: 'Nuestra versión servida en vaso con ventresca, patata pochada, piparras y mahonesa suave.',
+    image: '/assets/jarana-img-11.png',
+  },
+  {
+    id: 'calamar',
+    name: 'Calamares de potera a la andaluza',
+    category: 'lonja',
+    categoryLabel: 'Pescado de Lonja',
+    tag: 'Directo de Costa',
+    price: '16,50 €',
+    description: 'Calamar fresco harinado a la piedra y frito al momento con textura tierna y exterior dorado.',
+    image: '/assets/jarana-img-10.png',
+  },
+  {
+    id: 'brutus',
+    name: 'Caña bien tirada Brutus',
+    category: 'bodega',
+    categoryLabel: 'Bodega & Grifo',
+    tag: 'Helada & Cremosa',
+    price: '2,80 €',
+    description: 'Servida en copa fina a temperatura perfecta con dos dedos de crema densa.',
+    image: '/assets/jarana-img-03.png',
   },
 ];
 ---
 
 <section class="section menu-preview" id="menu" aria-labelledby="menu-title" data-menu-section>
   <div class="wrap">
-    <div class="menu-intro">
-      <div>
-        <p class="section-kicker">Nuestra cocina</p>
-        <h2 id="menu-title">Lo que se sirve <span>en Jarana</span></h2>
+    <div class="menu-header-row">
+      <div class="menu-intro-left">
+        <p class="section-kicker">02 / Cocina de Mercado</p>
+        <h2 id="menu-title">La Pizarra <em>de Hoy</em></h2>
       </div>
       <div class="menu-intro-right">
         <p class="menu-intro-copy">
-          Producto fresco de mercado, raciones para compartir y una barra viva. Una propuesta sincera que rinde tributo a la tradición alpujarreña y marinera.
+          El pescado entra cada mañana de la costa y la carta baila al compás de la lonja. Raciones generosas pensadas para compartir al centro y disfrutar sin prisa.
         </p>
-        <a class="btn-primary full-menu-btn" href="/menu">
-          Ver la carta completa
-          <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"></path></svg>
+        <a class="btn-secondary" href="/menu">
+          <span>Ver Carta Completa</span>
+          <svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M3 13 13 3M5 3h8v8"></path>
+          </svg>
         </a>
       </div>
     </div>
 
-    <div class="featured-dishes" data-menu-featured>
-      {featuredDishes.map((dish) => (
-        <article class="featured-dish">
-          <figure class="featured-dish-media">
-            <img src={dish.image} alt={dish.name} width="436" height="514" loading="lazy" decoding="async" />
-          </figure>
-          <div class="featured-dish-body">
-            <div class="featured-dish-meta">
-              <span>{dish.category}</span>
-              <strong>{dish.price}</strong>
+    <!-- Interactive Blackboard Grid -->
+    <div class="blackboard-container" data-blackboard>
+      <div class="blackboard-list" role="list">
+        {blackboardDishes.map((dish, index) => (
+          <article
+            class="blackboard-item"
+            data-dish-item
+            data-dish-image={dish.image}
+            data-dish-name={dish.name}
+            role="listitem"
+          >
+            <div class="item-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
             </div>
-            <h3>{dish.name}</h3>
-            <p>{dish.description}</p>
+            <div class="item-main">
+              <div class="item-header">
+                <span class="item-category-tag">{dish.categoryLabel}</span>
+                <span class="item-pill">{dish.tag}</span>
+              </div>
+              <h3 class="item-name">{dish.name}</h3>
+              <p class="item-desc">{dish.description}</p>
+            </div>
+            <div class="item-side">
+              <span class="item-price">{dish.price}</span>
+              <!-- Mobile inline image -->
+              <div class="item-thumb-mobile">
+                <img src={dish.image} alt={dish.name} loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Floating Image Tooltip Preview for Desktop -->
+      <div class="floating-dish-preview" data-dish-preview aria-hidden="true">
+        <div class="preview-card">
+          <img src={blackboardDishes[0].image} alt="" data-preview-img />
+          <div class="preview-caption" data-preview-caption>
+            {blackboardDishes[0].name}
           </div>
-        </article>
-      ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-bottom-note">
+      <p>✦ Pregunta al equipo por los fueras de carta y el pescado del día en pizarra de barra ✦</p>
     </div>
   </div>
 </section>
 
 <style>
   .menu-preview {
-    background: var(--ink);
+    background: var(--surface-card);
+    position: relative;
+    border-top: 1px solid var(--line);
+    overflow: hidden;
   }
 
-  .menu-intro {
+  .menu-header-row {
     display: grid;
-    gap: 1.5rem;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
   }
 
-  .menu-intro h2 {
-    max-width: 10ch;
-    margin-top: 1rem;
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    line-height: 0.95;
-  }
-
-  .menu-intro h2 span {
+  .menu-intro-left .section-kicker {
     color: var(--accent-light);
-    font-weight: 500;
+  }
+
+  .menu-intro-left h2 {
+    max-width: 10ch;
+    margin-top: 0.8rem;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 0.94;
+    color: var(--paper);
+  }
+
+  .menu-intro-left h2 em {
+    color: var(--accent-light);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-weight: 400;
   }
 
   .menu-intro-right {
@@ -92,119 +175,304 @@ const featuredDishes = [
   }
 
   .menu-intro-copy {
-    max-width: 44ch;
+    max-width: 46ch;
     color: var(--muted);
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     line-height: 1.65;
   }
 
-  .featured-dishes {
-    display: grid;
-    gap: 2rem;
-    margin-top: clamp(3rem, 6vw, 5rem);
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .featured-dish {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    gap: clamp(1.25rem, 3vw, 2.25rem);
-    padding-top: 1.25rem;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 2rem;
-  }
-
-  .featured-dish-media {
+  /* Blackboard Container */
+  .blackboard-container {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: rgba(14, 12, 10, 0.95);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(0, 0, 0, 0.4);
     overflow: hidden;
-    background: var(--surface);
-    aspect-ratio: 0.9;
   }
 
-  .featured-dish-media img {
+  .blackboard-list {
+    display: grid;
+  }
+
+  .blackboard-item {
+    display: grid;
+    grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: center;
+    padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    position: relative;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .blackboard-item:last-child {
+    border-bottom: 0;
+  }
+
+  .blackboard-item:hover {
+    background: rgba(217, 155, 67, 0.05);
+  }
+
+  .item-index {
+    color: var(--accent-dark);
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .blackboard-item:hover .item-index {
+    color: var(--accent-light);
+  }
+
+  .item-main {
+    min-width: 0;
+  }
+
+  .item-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-bottom: 0.45rem;
+  }
+
+  .item-category-tag {
+    color: var(--accent);
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .item-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(217, 155, 67, 0.12);
+    border: 1px solid var(--line);
+    color: var(--paper-deep);
+    font-family: var(--font-label);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+
+  .item-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1.1;
+    transition: color 0.2s ease;
+  }
+
+  .blackboard-item:hover .item-name {
+    color: var(--accent-light);
+  }
+
+  .item-desc {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-width: 58ch;
+  }
+
+  .item-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .item-price {
+    font-family: var(--font-label);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 700;
+    color: var(--accent-light);
+  }
+
+  .item-thumb-mobile {
+    display: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+  }
+
+  .item-thumb-mobile img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s var(--ease-out);
   }
 
-  .featured-dish:hover .featured-dish-media img {
-    transform: scale(1.035);
+  /* Desktop Floating Image Preview */
+  .floating-dish-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 20;
+    width: 240px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.92);
+    transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out), visibility 0s linear 0.22s;
   }
 
-  .featured-dish-body {
-    align-self: end;
-    padding-bottom: 0.35rem;
+  .floating-dish-preview.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out), visibility 0s linear 0s;
   }
 
-  .featured-dish-meta {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.85rem;
-    color: var(--accent-light);
+  .preview-card {
+    background: var(--surface-card);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 20px rgba(217, 155, 67, 0.25);
+  }
+
+  .preview-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .preview-caption {
+    padding: 8px 12px;
+    background: var(--surface-elevated);
+    color: var(--paper);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  .menu-bottom-note {
+    text-align: center;
+    margin-top: 2.5rem;
+    color: var(--stone);
     font-family: var(--font-label);
     font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
-  .featured-dish-meta strong {
-    flex: 0 0 auto;
-    font-size: 1rem;
-  }
-
-  .featured-dish h3 {
-    max-width: 14ch;
-    font-size: clamp(1.8rem, 3vw, 2.75rem);
-    line-height: 1;
-  }
-
-  .featured-dish-body p {
-    max-width: 38ch;
-    margin-top: 0.85rem;
-    color: var(--muted);
-    font-size: 0.96rem;
-    line-height: 1.6;
-  }
-
-  @media (min-width: 760px) {
-    .menu-intro {
-      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.65fr);
-      align-items: end;
-      gap: 3rem;
-    }
-
-    .featured-dishes {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .featured-dish {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      padding-top: 1rem;
-    }
-
-    .featured-dish-body {
-      height: 100%;
-      padding: 0 0.1rem 0.2rem;
-    }
-
-    .featured-dish-media {
-      aspect-ratio: 0.85;
+  @media (min-width: 820px) {
+    .menu-header-row {
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.6fr);
     }
   }
 
-  @media (max-width: 420px) {
-    .featured-dish {
-      grid-template-columns: minmax(0, 1fr);
+  @media (max-width: 768px) {
+    .floating-dish-preview {
+      display: none;
     }
+    .item-thumb-mobile {
+      display: block;
+    }
+  }
 
-    .featured-dish-media {
-      aspect-ratio: 1.05;
+  @media (max-width: 640px) {
+    .blackboard-item {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.85rem;
+      padding: 1.2rem 1rem;
+    }
+    .item-index {
+      display: none;
+    }
+    .item-header {
+      gap: 4px 8px;
+    }
+    .item-category-tag {
+      font-size: 0.68rem;
+    }
+    .item-pill {
+      font-size: 0.62rem;
+      padding: 1px 6px;
+    }
+    .item-thumb-mobile {
+      width: 52px;
+      height: 52px;
     }
   }
 </style>
+
+<script>
+  // Floating Preview Mouse Tracking on Desktop
+  const container = document.querySelector<HTMLElement>('[data-blackboard]');
+  const preview = document.querySelector<HTMLElement>('[data-dish-preview]');
+  const previewImg = document.querySelector<HTMLImageElement>('[data-preview-img]');
+  const previewCaption = document.querySelector<HTMLElement>('[data-preview-caption]');
+  const items = document.querySelectorAll<HTMLElement>('[data-dish-item]');
+
+  if (container && preview && previewImg && window.matchMedia('(min-width: 769px)').matches) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let isHovering = false;
+    let animationFrameId: number;
+
+    const lerp = (start: number, end: number, factor: number) => start + (end - start) * factor;
+
+    const animatePreview = () => {
+      if (isHovering) {
+        currentX = lerp(currentX, targetX, 0.15);
+        currentY = lerp(currentY, targetY, 0.15);
+        preview.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+      }
+      animationFrameId = requestAnimationFrame(animatePreview);
+    };
+
+    container.addEventListener('mousemove', (e) => {
+      const rect = container.getBoundingClientRect();
+      targetX = e.clientX - rect.left;
+      targetY = e.clientY - rect.top;
+    });
+
+    items.forEach((item) => {
+      item.addEventListener('mouseenter', () => {
+        const imgSrc = item.getAttribute('data-dish-image');
+        const dishName = item.getAttribute('data-dish-name');
+
+        if (imgSrc && previewImg) previewImg.src = imgSrc;
+        if (dishName && previewCaption) previewCaption.textContent = dishName;
+
+        isHovering = true;
+        preview.classList.add('is-active');
+        if (!animationFrameId) {
+          currentX = targetX;
+          currentY = targetY;
+          animatePreview();
+        }
+      });
+
+      item.addEventListener('mouseleave', () => {
+        isHovering = false;
+        preview.classList.remove('is-active');
+      });
+    });
+
+    container.addEventListener('mouseleave', () => {
+      isHovering = false;
+      preview.classList.remove('is-active');
+      cancelAnimationFrame(animationFrameId);
+    });
+  }
+</script>

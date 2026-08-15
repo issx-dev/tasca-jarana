@@ -9,16 +9,13 @@ interface Props {
 
 const {
   title = 'Tasca Jarana — Berja | Gastronomía y Copas',
-  description = 'Restaurante y tasca de alta gama en el corazón de Berja. Producto fresco de mercado, vinos seleccionados y sobremesa cuidada.',
+  description = 'Una tasca de Berja para comer bien, pedir otra ronda y dejar que la sobremesa encuentre su propio ritmo.',
   image = '/assets/og-image.png',
 } = Astro.props;
 
-// WhatsApp and social scrapers require absolute http(s) URLs.
-// Priority: 1. Astro.site (if set in astro.config), 2. Astro.url.origin
 const siteUrl = Astro.site ? Astro.site.origin : Astro.url.origin;
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
 
-// Ensure absolute URL for image
 const imagePath = image.startsWith('/') ? image : `/${image}`;
 const imageURL = new URL(imagePath, siteUrl).href;
 ---
@@ -27,10 +24,10 @@ const imageURL = new URL(imagePath, siteUrl).href;
 <html lang="es" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#141310" />
+    <meta name="theme-color" content="#17130F" />
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
@@ -56,14 +53,14 @@ const imageURL = new URL(imagePath, siteUrl).href;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fira+Sans:wght@300;400;500;600;700&family=Karla:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,400..700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
       rel="preload"
       as="image"
-      type="image/png"
-      href="/assets/real-opened-door.png"
+      type="image/webp"
+      href="/assets/door-frames/frame_001.webp"
       fetchpriority="high"
     />
 
@@ -73,4 +70,3 @@ const imageURL = new URL(imagePath, siteUrl).href;
     <slot />
   </body>
 </html>
-

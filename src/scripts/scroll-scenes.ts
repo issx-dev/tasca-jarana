@@ -40,23 +40,42 @@ const setupLenis = () => {
   gsap.ticker.add(onTick);
   gsap.ticker.lagSmoothing(0);
 
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((anchor) => {
     const href = anchor.getAttribute('href');
-    if (!href || href === '#') return;
+    if (!href) return;
 
-    const target = document.querySelector(href);
-    if (!target) return;
+    const hashIndex = href.indexOf('#');
+    if (hashIndex === -1) return;
 
-    const onClick = (event: MouseEvent) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const path = href.substring(0, hashIndex);
+    const hash = href.substring(hashIndex);
+    if (!hash || hash === '#') return;
 
-      event.preventDefault();
-      lenis.scrollTo(target as HTMLElement, { offset: -70 });
-      window.history.pushState(null, '', href);
-    };
+    const currentPath = window.location.pathname;
+    const isCurrentPage =
+      !path ||
+      path === currentPath ||
+      (path === '/' && (currentPath === '/' || currentPath === '' || currentPath === '/index.html'));
 
-    anchor.addEventListener('click', onClick);
-    anchorCleanups.push(() => anchor.removeEventListener('click', onClick));
+    if (isCurrentPage) {
+      const target = document.querySelector(hash);
+      if (!target) return;
+
+      const onClick = (event: MouseEvent) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        lenis.scrollTo(target as HTMLElement, { offset: -70 });
+        try {
+          window.history.pushState(null, '', href);
+        } catch {
+          // ignore
+        }
+      };
+
+      anchor.addEventListener('click', onClick);
+      anchorCleanups.push(() => anchor.removeEventListener('click', onClick));
+    }
   });
 
   return () => {
@@ -90,40 +109,201 @@ const setupHero = (isDesktop: boolean) => {
   const heroScroll = document.querySelector<HTMLElement>('[data-hero-scroll]');
   const heroStage = document.querySelector<HTMLElement>('[data-hero-stage]');
   const doorFrame = document.querySelector<HTMLElement>('[data-door-frame]');
-  const doorLeft = document.querySelector<HTMLElement>('[data-door-left]');
-  const doorRight = document.querySelector<HTMLElement>('[data-door-right]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-door-canvas]');
+  const video = document.querySelector<HTMLVideoElement>('[data-door-video]');
   const ambient = document.querySelector<HTMLElement>('[data-door-ambient]');
   const cue = document.querySelector<HTMLElement>('[data-hero-cue]');
-  const copy = document.querySelector<HTMLElement>('[data-hero-copy]');
+  const act1 = document.querySelector<HTMLElement>('[data-hero-act-1]');
+  const act3 = document.querySelector<HTMLElement>('[data-hero-act-3]');
   const header = document.querySelector<HTMLElement>('.site-header');
 
-  if (!heroScroll || !heroStage || !doorFrame || !doorLeft || !doorRight) return;
+  if (!heroScroll || !heroStage || !canvas) return;
 
-  const headerHeight = header?.offsetHeight ?? 0;
+  if (header) {
+    gsap.set(header, { autoAlpha: 0, yPercent: -100 });
+  }
 
-  gsap.set(doorLeft, { transformOrigin: 'left center', rotateY: 0, opacity: 1 });
-  gsap.set(doorRight, { transformOrigin: 'right center', rotateY: 0, opacity: 1 });
+  const ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return;
+
+  const totalFrames = 209;
+  const frameImages: Array<HTMLImageElement> = new Array(totalFrames);
+  const isFrameLoaded: boolean[] = new Array(totalFrames).fill(false);
+  let lastDrawnIndex = -1;
+
+  const getFrameSrc = (idx: number) => {
+    const num = String(idx + 1).padStart(3, '0');
+    return `/assets/door-frames/frame_${num}.webp`;
+  };
+
+  const preloadFrame = (idx: number, onFirstLoad?: () => void): HTMLImageElement => {
+    if (frameImages[idx]) return frameImages[idx];
+
+    const img = new Image();
+    img.src = getFrameSrc(idx);
+    img.onload = () => {
+      isFrameLoaded[idx] = true;
+      if (onFirstLoad) onFirstLoad();
+    };
+    frameImages[idx] = img;
+    return img;
+  };
+
+  const getNearestLoadedFrameIndex = (targetIdx: number): number => {
+    if (isFrameLoaded[targetIdx]) return targetIdx;
+    for (let offset = 1; offset < totalFrames; offset++) {
+      const prev = targetIdx - offset;
+      if (prev >= 0 && isFrameLoaded[prev]) return prev;
+      const next = targetIdx + offset;
+      if (next < totalFrames && isFrameLoaded[next]) return next;
+    }
+    return -1;
+  };
+
+  const doorSequence = { frame: 0 };
+
+  const render = () => {
+    const targetIdx = Math.min(totalFrames - 1, Math.max(0, Math.round(doorSequence.frame)));
+    const drawIdx = isFrameLoaded[targetIdx] ? targetIdx : getNearestLoadedFrameIndex(targetIdx);
+
+    if (drawIdx >= 0) {
+      const img = frameImages[drawIdx];
+      if (img && img.complete && img.naturalWidth > 0) {
+        if (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight) {
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        lastDrawnIndex = drawIdx;
+        return;
+      }
+    }
+
+    if (video && video.duration) {
+      const progress = doorSequence.frame / (totalFrames - 1);
+      video.currentTime = progress * video.duration;
+      if (video.readyState >= 2) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      }
+    }
+  };
+
+  // Immediate frame 1 preload and render
+  preloadFrame(0, () => {
+    if (lastDrawnIndex === -1) render();
+  });
+  if (frameImages[0]?.complete) {
+    render();
+  }
+
+  // Preload keyframe milestones
+  preloadFrame(totalFrames - 1);
+  for (let i = 0; i < totalFrames; i += 8) {
+    preloadFrame(i);
+  }
+
+  // Progressively preload all remaining frames
+  const loadRemainingFrames = () => {
+    let currentIdx = 0;
+    const batchSize = 8;
+
+    const loadNextBatch = () => {
+      let loadedInBatch = 0;
+      while (currentIdx < totalFrames && loadedInBatch < batchSize) {
+        if (!frameImages[currentIdx]) {
+          preloadFrame(currentIdx);
+          loadedInBatch++;
+        }
+        currentIdx++;
+      }
+      if (currentIdx < totalFrames) {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(() => loadNextBatch(), { timeout: 1000 });
+        } else {
+          setTimeout(loadNextBatch, 30);
+        }
+      }
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => loadNextBatch(), { timeout: 500 });
+    } else {
+      setTimeout(loadNextBatch, 50);
+    }
+  };
+
+  loadRemainingFrames();
+
+  const pinDistance = isDesktop ? window.innerHeight * 2.2 : window.innerHeight * 1.8;
 
   const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: heroScroll,
       pin: heroStage,
-      start: () => `top ${headerHeight}px`,
-      end: () => `+=${Math.round(Math.max(heroStage.offsetHeight, window.innerHeight * (isDesktop ? 0.95 : 0.75)))}`,
-      scrub: isDesktop ? 0.8 : 0.45,
+      start: 'top top',
+      end: () => `+=${Math.round(pinDistance)}`,
+      scrub: isDesktop ? 0.35 : 0.25,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
   });
 
+  // Timeline orchestration
   timeline
-    .to(cue, { autoAlpha: 0, y: 10, ease: 'none' }, 0)
-    .to(doorLeft, { rotateY: -78, ease: 'none' }, 0.12)
-    .to(doorRight, { rotateY: 78, ease: 'none' }, 0.12)
-    .to(doorFrame, { scale: isDesktop ? 1.06 : 1.02, ease: 'none' }, 0.12)
-    .to(ambient, { opacity: 0.72, ease: 'none' }, 0.2);
-
-  reveal(copy, { autoAlpha: 0, y: isDesktop ? 42 : 24 }, { autoAlpha: 1, y: 0, duration: isDesktop ? 0.75 : 0.55, ease: isDesktop ? 'power3.out' : 'power2.out' });
+    // 1. Scrub door sequence from frame 0 to 208
+    .to(
+      doorSequence,
+      {
+        frame: totalFrames - 1,
+        ease: 'none',
+        duration: 1,
+        onUpdate: render,
+      },
+      0,
+    )
+    // 2. Act 1 fades and zooms slightly as doors unlock
+    .to(
+      act1,
+      {
+        autoAlpha: 0,
+        y: isDesktop ? -30 : -20,
+        scale: 1.04,
+        ease: 'power1.inOut',
+        duration: 0.28,
+      },
+      0.06,
+    )
+    // 3. Scroll cue fades immediately
+    .to(cue, { autoAlpha: 0, y: 12, duration: 0.12 }, 0)
+    // 4. Subtle camera scale
+    .to(doorFrame, { scale: isDesktop ? 1.05 : 1.02, ease: 'none', duration: 1 }, 0)
+    // 5. Ambient glow adjust
+    .to(ambient, { opacity: 0.85, ease: 'none', duration: 0.6 }, 0.25)
+    // 6. Header drops down and fades in as doors swing open
+    .fromTo(
+      header,
+      { autoAlpha: 0, yPercent: -100 },
+      {
+        autoAlpha: 1,
+        yPercent: 0,
+        ease: 'power2.out',
+        duration: 0.22,
+      },
+      0.24,
+    )
+    // 7. Act 3 (Welcome inside) settles into focus
+    .fromTo(
+      act3,
+      { autoAlpha: 0, y: isDesktop ? 40 : 25, scale: 0.95 },
+      {
+        autoAlpha: 1,
+        yPercent: 0,
+        scale: 1,
+        ease: 'power2.out',
+        duration: 0.35,
+      },
+      0.55,
+    );
 };
 
 const setupAbout = (isDesktop: boolean) => {
@@ -134,14 +314,14 @@ const setupAbout = (isDesktop: boolean) => {
 
   reveal(
     media,
-    { autoAlpha: 0, x: isDesktop ? -42 : 0, y: isDesktop ? 0 : 24 },
-    { autoAlpha: 1, x: 0, y: 0, duration: 0.8, ease: 'power3.out' },
+    { autoAlpha: 0, y: isDesktop ? 30 : 20 },
+    { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' },
     section,
   );
   reveal(
     content,
-    { autoAlpha: 0, x: isDesktop ? 42 : 0, y: isDesktop ? 0 : 20 },
-    { autoAlpha: 1, x: 0, y: 0, duration: 0.8, ease: 'power3.out', delay: isDesktop ? 0.08 : 0 },
+    { autoAlpha: 0, y: isDesktop ? 30 : 20 },
+    { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: isDesktop ? 0.08 : 0 },
     section,
   );
 
@@ -161,27 +341,19 @@ const setupAbout = (isDesktop: boolean) => {
 
 const setupMenu = (isDesktop: boolean) => {
   const section = document.querySelector<HTMLElement>('#menu');
-  const featured = gsap.utils.toArray<HTMLElement>('[data-menu-featured] .featured-dish');
-  const categories = gsap.utils.toArray<HTMLElement>('[data-menu-categories] .menu-category');
+  const items = gsap.utils.toArray<HTMLElement>('[data-blackboard] [data-dish-item]');
 
-  featured.forEach((dish, index) => {
-    const from = isDesktop
-      ? { autoAlpha: 0, clipPath: 'inset(0 0 100% 0)' }
-      : { autoAlpha: 0, y: 24 };
-    const to = isDesktop
-      ? { autoAlpha: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.8, ease: 'power3.out', delay: index * 0.08 }
-      : { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out', delay: index * 0.05 };
+  items.forEach((item, index) => {
+    const from = { autoAlpha: 0, y: isDesktop ? 20 : 14 };
+    const to = {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.5,
+      ease: 'power2.out',
+      delay: index * 0.04,
+    };
 
-    reveal(dish, from, to, section);
-  });
-
-  categories.forEach((category, index) => {
-    reveal(
-      category,
-      { autoAlpha: 0, x: isDesktop ? 34 : 0, y: isDesktop ? 0 : 18 },
-      { autoAlpha: 1, x: 0, y: 0, duration: 0.7, ease: 'power3.out', delay: index * 0.05 },
-      category,
-    );
+    reveal(item, from, to, section);
   });
 };
 
@@ -190,24 +362,14 @@ const setupGallery = (isDesktop: boolean) => {
   const figures = gsap.utils.toArray<HTMLElement>('[data-gallery-figure]');
 
   figures.forEach((figure, index) => {
-    const isLead = figure.classList.contains('gallery-lead');
     const image = figure.querySelector<HTMLElement>('[data-gallery-media] img');
 
-    if (isLead) {
-      reveal(
-        figure,
-        { autoAlpha: 0, clipPath: 'inset(0 0 100% 0)' },
-        { autoAlpha: 1, clipPath: 'inset(0 0 0% 0)', duration: 0.85, ease: 'power3.out' },
-        section,
-      );
-    } else {
-      reveal(
-        figure,
-        { autoAlpha: 0, x: isDesktop ? 28 : 0, y: isDesktop ? 0 : 18 },
-        { autoAlpha: 1, x: 0, y: 0, duration: 0.65, ease: 'power2.out', delay: index * 0.05 },
-        section,
-      );
-    }
+    reveal(
+      figure,
+      { autoAlpha: 0, y: isDesktop ? 24 : 16 },
+      { autoAlpha: 1, y: 0, duration: 0.65, ease: 'power2.out', delay: index * 0.05 },
+      section,
+    );
 
     if (isDesktop && image) {
       gsap.to(image, {
@@ -232,14 +394,14 @@ const setupReserve = (isDesktop: boolean) => {
 
   reveal(
     copy,
-    { autoAlpha: 0, x: isDesktop ? -36 : 0, y: isDesktop ? 0 : 20 },
-    { autoAlpha: 1, x: 0, y: 0, duration: 0.7, ease: 'power3.out' },
+    { autoAlpha: 0, y: isDesktop ? 28 : 20 },
+    { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out' },
     section,
   );
   reveal(
     actions,
-    { autoAlpha: 0, x: isDesktop ? 36 : 0, y: isDesktop ? 0 : 20 },
-    { autoAlpha: 1, x: 0, y: 0, duration: 0.7, ease: 'power3.out', delay: 0.1 },
+    { autoAlpha: 0, y: isDesktop ? 28 : 20 },
+    { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', delay: 0.1 },
     section,
   );
   reveal(
@@ -258,22 +420,22 @@ const setupInfo = (isDesktop: boolean) => {
 
   reveal(
     hours,
-    { autoAlpha: 0, clipPath: 'inset(0 0 0 100%)' },
-    { autoAlpha: 1, clipPath: 'inset(0 0 0 0%)', duration: 0.75, ease: 'power3.out' },
+    { autoAlpha: 0, y: isDesktop ? 28 : 20 },
+    { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out' },
     section,
   );
   reveal(
     location,
-    { autoAlpha: 0, x: isDesktop ? 36 : 0, y: isDesktop ? 0 : 20 },
-    { autoAlpha: 1, x: 0, y: 0, duration: 0.75, ease: 'power3.out', delay: 0.1 },
+    { autoAlpha: 0, y: isDesktop ? 28 : 20 },
+    { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out', delay: 0.1 },
     section,
   );
 
   rows.forEach((row, index) => {
     reveal(
       row,
-      { autoAlpha: 0, x: isDesktop ? 20 : 0, y: isDesktop ? 0 : 10 },
-      { autoAlpha: 1, x: 0, y: 0, duration: 0.45, ease: 'power2.out', delay: index * 0.04 },
+      { autoAlpha: 0, y: isDesktop ? 16 : 10 },
+      { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out', delay: index * 0.03 },
       hours,
     );
   });
@@ -301,10 +463,27 @@ export const initScrollScenes = () => {
       const isReduced = Boolean(conditions.reduced);
 
       if (isReduced) {
-        gsap.set('[data-door-left]', { rotateY: -78, transformOrigin: 'left center' });
-        gsap.set('[data-door-right]', { rotateY: 78, transformOrigin: 'right center' });
+        const canvas = document.querySelector<HTMLCanvasElement>('[data-door-canvas]');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          const lastImg = new Image();
+          lastImg.src = '/assets/door-frames/frame_209.webp';
+          const renderStatic = () => {
+            if (ctx && lastImg.complete && lastImg.naturalWidth > 0) {
+              canvas.width = lastImg.naturalWidth;
+              canvas.height = lastImg.naturalHeight;
+              ctx.drawImage(lastImg, 0, 0, canvas.width, canvas.height);
+            }
+          };
+          if (lastImg.complete) {
+            renderStatic();
+          } else {
+            lastImg.onload = renderStatic;
+          }
+        }
         gsap.set('[data-door-ambient]', { opacity: 0.72 });
         gsap.set('[data-hero-cue] .scroll-line', { animation: 'none' });
+        gsap.set('.site-header', { autoAlpha: 1, yPercent: 0 });
         return;
       }
 

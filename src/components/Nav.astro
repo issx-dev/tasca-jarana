@@ -2,19 +2,27 @@
   <nav class="site-nav" aria-label="Navegación principal">
     <div class="site-nav-inner">
       <a class="nav-brand" href="/#top" aria-label="Tasca Jarana, volver al inicio">
-        <img src="/assets/logo.png" alt="Tasca Jarana" class="nav-logo-img" width="132" height="46" />
+        <img src="/assets/logo.png" alt="Tasca Jarana" class="nav-logo-img" width="135" height="46" />
       </a>
 
+      <div class="nav-status-badge" data-live-status-pill>
+        <span class="live-dot" data-live-status-dot></span>
+        <span class="status-text" data-live-status-text>Abierto · Berja</span>
+      </div>
+
       <div class="desktop-nav-links">
-        <a href="/#about" class="nav-link">La tasca</a>
+        <a href="/#about" class="nav-link">La Casa</a>
+        <a href="/#menu" class="nav-link">Pizarra de Mercado</a>
         <a href="/menu" class="nav-link">Carta</a>
         <a href="/#gallery" class="nav-link">Ambiente</a>
         <a href="/#info" class="nav-link">Visítanos</a>
       </div>
 
       <div class="nav-actions">
-        <a class="nav-reserve" href="#reserve">Reservar</a>
-        <button class="mobile-menu-toggle" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mobile-navigation">
+        <a class="nav-reserve btn-primary" href="/#reserve">
+          <span>Reservar</span>
+        </a>
+        <button class="mobile-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-navigation">
           <span class="menu-label">Menú</span>
           <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
         </button>
@@ -37,8 +45,12 @@
   <aside class="mobile-menu-panel">
     <div class="mobile-menu-header">
       <div>
-        <p class="mobile-menu-kicker">Explora Jarana</p>
-        <h2 id="mobile-menu-title">Entra, mira, quédate.</h2>
+        <p class="mobile-menu-kicker">Tasca &amp; Copas</p>
+        <h2 id="mobile-menu-title">Tasca Jarana</h2>
+        <div class="mobile-drawer-status">
+          <span class="live-dot" data-drawer-live-dot></span>
+          <span data-drawer-live-text>Abierto · Berja</span>
+        </div>
       </div>
       <button class="mobile-menu-close" type="button" data-mobile-menu-close aria-label="Cerrar menú">
         <span aria-hidden="true"><i></i><i></i></span>
@@ -46,15 +58,24 @@
     </div>
 
     <nav class="mobile-menu-links" aria-label="Navegación móvil">
-      <a href="/#about"><span>01</span><strong>La tasca</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
-      <a href="/menu"><span>02</span><strong>Carta</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
-      <a href="/#gallery"><span>03</span><strong>Ambiente</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
-      <a href="/#info"><span>04</span><strong>Visítanos</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/#about"><span>01</span><strong>La Casa</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/#menu"><span>02</span><strong>Pizarra de Mercado</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/menu"><span>03</span><strong>Carta Completa</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/#gallery"><span>04</span><strong>Ambiente &amp; Sala</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/#reserve"><span>05</span><strong>Reservar Mesa</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+      <a href="/#info"><span>06</span><strong>Horarios &amp; Mapa</strong><svg class="arrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
     </nav>
 
     <div class="mobile-menu-footer">
-      <a href="tel:+34697494222">+34 697 494 222</a>
-      <span>Berja · Almería</span>
+      <div class="mobile-footer-actions">
+        <a class="btn-primary" href="https://wa.me/34697494222" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp Directo</span>
+        </a>
+        <a class="btn-secondary" href="tel:+34697494222">
+          <span>+34 697 494 222</span>
+        </a>
+      </div>
+      <span>Calle Faura, 16 · Berja, Almería</span>
     </div>
   </aside>
 </div>
@@ -70,12 +91,17 @@
 
 <style>
   .site-header {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 10;
+    left: 0;
+    right: 0;
+    z-index: 50;
     width: 100%;
-    background: var(--ink);
+    background: rgba(12, 10, 8, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
+    transition: background 0.3s ease, border-color 0.3s ease;
   }
 
   .site-nav {
@@ -83,11 +109,11 @@
   }
 
   .site-nav-inner {
-    min-height: 70px;
+    min-height: 72px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 24px;
     padding: 0 clamp(1rem, 4vw, 4rem);
   }
 
@@ -95,24 +121,40 @@
     display: flex;
     align-items: center;
     flex: 0 0 auto;
-    min-height: 44px;
+    min-height: 48px;
+    transition: transform 0.25s var(--ease-out), opacity 0.25s ease;
   }
 
   .nav-brand:hover {
-    opacity: 0.85;
+    transform: scale(1.02);
+    opacity: 0.95;
   }
 
   .nav-logo-img {
-    width: 132px;
-    height: 46px;
-    object-fit: cover;
-    object-position: center;
+    width: 140px;
+    height: 48px;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .nav-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(22, 19, 16, 0.7);
+    border: 1px solid var(--line);
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--paper-deep);
   }
 
   .desktop-nav-links {
     display: flex;
     align-items: center;
-    gap: clamp(18px, 2.7vw, 42px);
+    gap: clamp(18px, 2.5vw, 36px);
     margin-left: auto;
   }
 
@@ -120,37 +162,47 @@
     color: var(--muted);
     font-family: var(--font-label);
     font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    position: relative;
+    padding: 6px 0;
     transition: color 0.2s ease;
   }
 
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--accent-light);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.25s var(--ease-out);
+  }
+
   .nav-link:hover {
-    color: var(--accent-light);
+    color: var(--paper);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
   .nav-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     flex: 0 0 auto;
   }
 
   .nav-reserve {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 18px;
-    background: var(--accent);
-    color: var(--ink);
-    font-family: var(--font-label);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .nav-reserve:hover {
-    background: var(--paper);
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 0.76rem;
   }
 
   .mobile-menu-toggle {
@@ -193,7 +245,7 @@
   .mobile-menu-drawer {
     position: fixed;
     inset: 0;
-    z-index: 30;
+    z-index: 1000;
     width: 100%;
     height: 100dvh;
     display: grid;
@@ -201,14 +253,14 @@
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.22s var(--ease-out), visibility 0s linear 0.22s;
+    transition: opacity 0.25s var(--ease-out), visibility 0s linear 0.25s;
   }
 
   .mobile-menu-drawer.is-visible {
     pointer-events: auto;
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.22s var(--ease-out), visibility 0s linear 0s;
+    transition: opacity 0.25s var(--ease-out), visibility 0s linear 0s;
   }
 
   .mobile-menu-scrim {
@@ -217,23 +269,26 @@
     width: 100%;
     height: 100%;
     border: 0;
-    background: rgba(10, 9, 7, 0.72);
+    background: rgba(8, 7, 6, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
   }
 
   .mobile-menu-panel {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     flex-direction: column;
-    width: min(88vw, 380px);
+    width: min(92vw, 400px);
     height: 100dvh;
-    padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
-    background: var(--surface);
+    padding: max(1.8rem, env(safe-area-inset-top)) 1.8rem max(1.8rem, env(safe-area-inset-bottom));
+    background: var(--surface-elevated);
     border-left: 1px solid var(--line-strong);
-    transform: translateX(12px);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
+    transform: translateX(20px);
     opacity: 0;
-    transition: transform 0.22s var(--ease-out), opacity 0.22s var(--ease-out);
+    transition: transform 0.28s var(--ease-out), opacity 0.28s var(--ease-out);
     overflow-y: auto;
   }
 
@@ -247,24 +302,39 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
-    padding-bottom: 2.5rem;
+    padding-bottom: 1.8rem;
     border-bottom: 1px solid var(--line-strong);
   }
 
   .mobile-menu-kicker {
     color: var(--accent-light);
     font-family: var(--font-label);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   .mobile-menu-header h2 {
-    max-width: 9ch;
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--paper);
+    margin-top: 0.35rem;
+  }
+
+  .mobile-drawer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-top: 0.8rem;
-    font-size: clamp(2.3rem, 11vw, 3.6rem);
-    line-height: 0.94;
+    padding: 4px 10px;
+    background: var(--surface-card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    color: var(--paper-deep);
   }
 
   .mobile-menu-close {
@@ -353,19 +423,17 @@
     height: 1rem;
   }
 
-  .mobile-menu-footer {
+  .mobile-footer-actions {
     display: grid;
-    gap: 0.4rem;
-    margin-top: auto;
-    padding-top: 2rem;
-    color: var(--muted);
-    font-family: var(--font-label);
-    font-size: 0.78rem;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
   }
 
-  .mobile-menu-footer a {
-    color: var(--paper);
-    font-size: 1rem;
+  .mobile-footer-actions .btn-primary,
+  .mobile-footer-actions .btn-secondary {
+    width: 100%;
+    min-height: 46px;
+    font-size: 0.78rem;
   }
 
   .mobile-menu-noscript {
@@ -376,6 +444,7 @@
     .site-nav-inner {
       min-height: 64px;
       padding-inline: 16px;
+      gap: 12px;
     }
 
     .desktop-nav-links {
@@ -387,19 +456,27 @@
     }
 
     .nav-logo-img {
-      width: 114px;
-      height: 42px;
+      width: 118px;
+      height: 40px;
     }
 
     .nav-reserve {
       padding-inline: 14px;
+      min-height: 38px;
+      font-size: 0.74rem;
     }
   }
 
-  @media (max-width: 360px) {
+  @media (max-width: 768px) {
+    .nav-status-badge {
+      display: none;
+    }
+  }
+
+  @media (max-width: 380px) {
     .nav-reserve {
-      padding-inline: 11px;
-      font-size: 0.72rem;
+      padding-inline: 10px;
+      font-size: 0.7rem;
     }
 
     .menu-label {
@@ -426,7 +503,7 @@
   let previousBodyOverflow = '';
 
   if (drawer && toggle) {
-    const closeDrawer = () => {
+    const closeDrawer = (restoreFocus = true) => {
       if (drawer.hidden) return;
 
       drawer.classList.remove('is-visible');
@@ -436,14 +513,20 @@
         drawer.hidden = true;
         drawer.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = previousBodyOverflow;
-        toggle.focus();
+        if (restoreFocus) {
+          try {
+            toggle.focus({ preventScroll: true });
+          } catch {
+            // fallback
+          }
+        }
       };
 
       if (reduceMotion) {
         finish();
       } else {
         window.clearTimeout(closeTimer);
-        closeTimer = window.setTimeout(finish, 220);
+        closeTimer = window.setTimeout(finish, 240);
       }
     };
 
@@ -459,25 +542,25 @@
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           drawer.classList.add('is-visible');
-          drawer.querySelector<HTMLButtonElement>('.mobile-menu-close')?.focus();
+          drawer.querySelector<HTMLButtonElement>('.mobile-menu-close')?.focus({ preventScroll: true });
         });
       });
     };
 
     toggle.addEventListener('click', () => {
-      if (!drawer.hidden) closeDrawer();
+      if (!drawer.hidden) closeDrawer(true);
       else openDrawer();
     });
 
-    closeButtons?.forEach((button) => button.addEventListener('click', closeDrawer));
-    drawerLinks?.forEach((link) => link.addEventListener('click', closeDrawer));
+    closeButtons?.forEach((button) => button.addEventListener('click', () => closeDrawer(true)));
+    drawerLinks?.forEach((link) => link.addEventListener('click', () => closeDrawer(false)));
 
     document.addEventListener('keydown', (event) => {
       if (drawer.hidden) return;
 
       if (event.key === 'Escape') {
         event.preventDefault();
-        closeDrawer();
+        closeDrawer(true);
         return;
       }
 
@@ -497,4 +580,66 @@
       }
     });
   }
+
+  // Live status calculation for Tasca Jarana (Berja time)
+  function updateLiveStatus() {
+    const statusTextEl = document.querySelector<HTMLElement>('[data-live-status-text]');
+    const statusDotEl = document.querySelector<HTMLElement>('[data-live-status-dot]');
+    const drawerTextEl = document.querySelector<HTMLElement>('[data-drawer-live-text]');
+    const drawerDotEl = document.querySelector<HTMLElement>('[data-drawer-live-dot]');
+
+    try {
+      const now = new Date();
+      const day = now.getDay();
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const timeNum = hours + minutes / 60;
+
+      let isOpen = false;
+      let label = 'Cerrado ahora';
+
+      if (day === 1) {
+        // Monday: Closed
+        label = 'Abre mañana 13:00h';
+      } else if (day === 0) {
+        // Sunday: 13:00 to 17:30
+        if (timeNum >= 13 && timeNum < 17.5) {
+          isOpen = true;
+          label = 'Abierto ahora · Berja';
+        } else if (timeNum < 13) {
+          label = 'Abre hoy 13:00h';
+        } else {
+          label = 'Abre el martes 13:00h';
+        }
+      } else {
+        // Tuesday to Saturday: 13:00–16:30 & 20:30–00:30
+        if ((timeNum >= 13 && timeNum < 16.5) || (timeNum >= 20.5 && timeNum <= 24.5)) {
+          isOpen = true;
+          label = 'Abierto ahora · Berja';
+        } else if (timeNum < 13) {
+          label = 'Abre hoy 13:00h';
+        } else if (timeNum >= 16.5 && timeNum < 20.5) {
+          label = 'Abre hoy 20:30h';
+        } else {
+          label = 'Abre mañana 13:00h';
+        }
+      }
+
+      if (statusTextEl) statusTextEl.textContent = label;
+      if (drawerTextEl) drawerTextEl.textContent = label;
+
+      if (isOpen) {
+        statusDotEl?.classList.remove('is-closed');
+        drawerDotEl?.classList.remove('is-closed');
+      } else {
+        statusDotEl?.classList.add('is-closed');
+        drawerDotEl?.classList.add('is-closed');
+      }
+    } catch {
+      // Graceful fallback
+    }
+  }
+
+  updateLiveStatus();
+  setInterval(updateLiveStatus, 60000);
 </script>

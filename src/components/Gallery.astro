@@ -2,26 +2,32 @@
 const galleryItems = [
   {
     image: '/assets/jarana-img-09.png',
-    title: 'La puerta está abierta',
-    category: 'Calle Faura, 16',
+    title: 'La fachada que brilla en la noche',
+    category: 'Calle Faura, 16 · Berja',
     className: 'gallery-lead',
   },
   {
-    image: '/assets/jarana-img-05.png',
-    title: 'La barra en servicio',
-    category: 'Cerveza bien tirada',
-    className: 'gallery-bar',
+    image: '/assets/jarana-img-04.png',
+    title: 'Cañas Brutus en terraza',
+    category: 'Cerveza & Grifo',
+    className: 'gallery-beer',
   },
   {
     image: '/assets/jarana-img-14.png',
     title: 'Una mesa que se alarga',
-    category: 'Ambiente',
+    category: 'Sobremesa & Copas',
     className: 'gallery-table',
   },
   {
+    image: '/assets/jarana-img-06.png',
+    title: 'Cocina en directo',
+    category: 'Tapas & Brasas',
+    className: 'gallery-chef',
+  },
+  {
     image: '/assets/jarana-img-07.png',
-    title: 'Gente que hace casa',
-    category: 'Familia Jarana',
+    title: 'La familia de Jarana',
+    category: 'Equipo & Servicio',
     className: 'gallery-team',
   },
 ];
@@ -31,10 +37,11 @@ const galleryItems = [
   <div class="wrap">
     <div class="gallery-heading">
       <div>
-        <h2 id="gallery-title">Una noche que <span>empieza en la puerta.</span></h2>
+        <p class="section-kicker">03 / La Atmósfera</p>
+        <h2 id="gallery-title">Noches que empiezan <span>en la puerta.</span></h2>
       </div>
-      <p>
-        Luz cálida, sonido de copas y una barra cercana. El ambiente no se explica: se entra y se queda.
+      <p class="gallery-intro-text">
+        Luz cálida, sonido de copas brindando y una barra donde nadie es extraño. El ambiente de Jarana no se explica: se vive.
       </p>
     </div>
 
@@ -42,7 +49,8 @@ const galleryItems = [
       {galleryItems.map((item) => (
         <figure class={`gallery-figure ${item.className}`} data-gallery-figure>
           <div class="gallery-image-window" data-gallery-media>
-            <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+            <img src={item.image} alt={item.title} class="editorial-photo" loading="lazy" decoding="async" />
+            <div class="gallery-overlay-glow"></div>
           </div>
           <figcaption>
             <span>{item.category}</span>
@@ -56,106 +64,144 @@ const galleryItems = [
 
 <style>
   .gallery {
-    background: var(--paper-deep);
-    color: var(--ink);
-    border-top: 0;
+    background: var(--surface);
+    color: var(--paper);
+    border-top: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
   }
 
   .gallery-heading {
     display: grid;
-    gap: 1.5rem;
+    gap: 2rem;
     align-items: end;
   }
 
+  .gallery .section-kicker {
+    color: var(--accent-light);
+  }
+
   .gallery h2 {
-    max-width: 11ch;
-    margin-top: 1rem;
-    color: var(--ink);
-    font-size: clamp(2.9rem, 7.5vw, 6rem);
+    max-width: 12ch;
+    margin-top: 0.8rem;
+    color: var(--paper);
+    font-size: clamp(2.8rem, 7.5vw, 5.8rem);
     line-height: 0.94;
   }
 
   .gallery h2 span {
-    color: var(--accent-dark);
-    font-weight: 500;
+    color: var(--accent-light);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-weight: 400;
   }
 
-  .gallery-heading > p {
-    max-width: 39ch;
-    color: #554e46;
+  .gallery-intro-text {
+    max-width: 42ch;
+    color: var(--muted);
     font-size: 1.05rem;
     line-height: 1.65;
   }
 
   .gallery-grid {
     display: grid;
-    gap: 2rem 1rem;
-    margin-top: clamp(3.5rem, 8vw, 8rem);
+    gap: 2rem 1.25rem;
+    margin-top: clamp(3.5rem, 8vw, 7rem);
   }
 
   .gallery-figure {
     min-width: 0;
+    position: relative;
   }
 
   .gallery-image-window {
     overflow: hidden;
-    background: #aaa39a;
-    aspect-ratio: 0.86;
+    background: var(--surface-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .gallery-figure:hover .gallery-image-window {
+    border-color: var(--line-strong);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(217, 155, 67, 0.12);
   }
 
   .gallery-figure img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.06);
+    transform: scale(1.04);
     will-change: transform;
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .gallery-figure:hover img {
+    transform: scale(1.08);
+  }
+
+  .gallery-overlay-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(12, 10, 8, 0.75) 100%);
+    pointer-events: none;
   }
 
   .gallery-lead .gallery-image-window {
+    aspect-ratio: 0.86;
+  }
+
+  .gallery-beer .gallery-image-window {
     aspect-ratio: 0.82;
   }
 
-  .gallery-bar .gallery-image-window {
-    aspect-ratio: 0.74;
+  .gallery-table .gallery-image-window {
+    aspect-ratio: 1.05;
+  }
+
+  .gallery-chef .gallery-image-window {
+    aspect-ratio: 0.85;
   }
 
   .gallery-team .gallery-image-window {
-    aspect-ratio: 1.05;
+    aspect-ratio: 0.95;
   }
 
   .gallery-figure figcaption {
     display: grid;
     gap: 0.35rem;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--dark-line);
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    margin-top: 0.6rem;
   }
 
   .gallery-figure figcaption span {
-    color: var(--accent-dark);
+    color: var(--accent-light);
     font-family: var(--font-label);
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .gallery-figure figcaption strong {
-    color: var(--ink);
+    color: var(--paper);
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2vw, 1.65rem);
-    line-height: 1.05;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.1;
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 768px) {
     .gallery-heading {
-      grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.5fr);
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.55fr);
       gap: 3rem;
     }
 
     .gallery-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-template-rows: repeat(2, auto);
-      gap: 2.5rem 1rem;
+      gap: 2.5rem 1.25rem;
     }
 
     .gallery-lead {
@@ -163,25 +209,26 @@ const galleryItems = [
       grid-row: span 2;
     }
 
-    .gallery-bar {
+    .gallery-beer {
       grid-column: span 5;
     }
 
     .gallery-table {
-      grid-column: 8 / span 2;
+      grid-column: span 5;
+    }
+
+    .gallery-chef {
+      grid-column: span 6;
     }
 
     .gallery-team {
-      grid-column: 10 / span 3;
+      grid-column: span 6;
     }
   }
 
-  @media (max-width: 420px) {
-    .gallery-image-window,
-    .gallery-lead .gallery-image-window,
-    .gallery-bar .gallery-image-window,
-    .gallery-team .gallery-image-window {
-      aspect-ratio: 0.9;
+  @media (max-width: 480px) {
+    .gallery-image-window {
+      aspect-ratio: 1 !important;
     }
   }
 </style>
