@@ -29,7 +29,6 @@ const imageURL = new URL(imagePath, siteUrl).href;
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#17130F" />
 
-    <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -42,20 +41,13 @@ const imageURL = new URL(imagePath, siteUrl).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Tasca Jarana en Berja" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
 
-    <link rel="icon" type="image/png" href="/assets/logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,400..700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
     <link
       rel="preload"
       as="image"
@@ -64,9 +56,56 @@ const imageURL = new URL(imagePath, siteUrl).href;
       fetchpriority="high"
     />
 
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Tasca Jarana",
+      "image": imageURL,
+      "url": canonicalURL,
+      "telephone": "+34697494222",
+      "priceRange": "€€",
+      "servesCuisine": ["Tapas de Mercado", "Pescado de Lonja", "Carnes a la Brasa", "Cocina Tradicional Almeriense"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle Faura, 16",
+        "addressLocality": "Berja",
+        "addressRegion": "Almería",
+        "postalCode": "04760",
+        "addressCountry": "ES"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.8455,
+        "longitude": -2.9515
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Thursday", "Friday", "Saturday"],
+          "opens": "12:00",
+          "closes": "16:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Thursday", "Friday", "Saturday"],
+          "opens": "20:00",
+          "closes": "00:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Sunday"],
+          "opens": "12:00",
+          "closes": "17:00"
+        }
+      ],
+      "hasMenu": new URL('/menu', siteUrl).href,
+      "acceptsReservations": "True"
+    })} />
+
     <title>{title}</title>
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
     <slot />
   </body>
 </html>

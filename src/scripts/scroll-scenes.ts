@@ -68,9 +68,7 @@ const setupLenis = () => {
         lenis.scrollTo(target as HTMLElement, { offset: -70 });
         try {
           window.history.pushState(null, '', href);
-        } catch {
-          // ignore
-        }
+        } catch {}
       };
 
       anchor.addEventListener('click', onClick);
@@ -110,7 +108,6 @@ const setupHero = (isDesktop: boolean) => {
   const heroStage = document.querySelector<HTMLElement>('[data-hero-stage]');
   const doorFrame = document.querySelector<HTMLElement>('[data-door-frame]');
   const canvas = document.querySelector<HTMLCanvasElement>('[data-door-canvas]');
-  const video = document.querySelector<HTMLVideoElement>('[data-door-video]');
   const ambient = document.querySelector<HTMLElement>('[data-door-ambient]');
   const cue = document.querySelector<HTMLElement>('[data-hero-cue]');
   const act1 = document.querySelector<HTMLElement>('[data-hero-act-1]');
@@ -167,6 +164,8 @@ const setupHero = (isDesktop: boolean) => {
     const drawIdx = isFrameLoaded[targetIdx] ? targetIdx : getNearestLoadedFrameIndex(targetIdx);
 
     if (drawIdx >= 0) {
+      if (drawIdx === lastDrawnIndex) return;
+
       const img = frameImages[drawIdx];
       if (img && img.complete && img.naturalWidth > 0) {
         if (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight) {
@@ -175,20 +174,10 @@ const setupHero = (isDesktop: boolean) => {
         }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         lastDrawnIndex = drawIdx;
-        return;
-      }
-    }
-
-    if (video && video.duration) {
-      const progress = doorSequence.frame / (totalFrames - 1);
-      video.currentTime = progress * video.duration;
-      if (video.readyState >= 2) {
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       }
     }
   };
 
-  // Immediate frame 1 preload and render
   preloadFrame(0, () => {
     if (lastDrawnIndex === -1) render();
   });
@@ -196,13 +185,11 @@ const setupHero = (isDesktop: boolean) => {
     render();
   }
 
-  // Preload keyframe milestones
   preloadFrame(totalFrames - 1);
   for (let i = 0; i < totalFrames; i += 8) {
     preloadFrame(i);
   }
 
-  // Progressively preload all remaining frames
   const loadRemainingFrames = () => {
     let currentIdx = 0;
     const batchSize = 8;
@@ -248,9 +235,7 @@ const setupHero = (isDesktop: boolean) => {
     },
   });
 
-  // Timeline orchestration
   timeline
-    // 1. Scrub door sequence from frame 0 to 208
     .to(
       doorSequence,
       {
@@ -261,7 +246,6 @@ const setupHero = (isDesktop: boolean) => {
       },
       0,
     )
-    // 2. Act 1 fades and zooms slightly as doors unlock
     .to(
       act1,
       {
@@ -273,13 +257,9 @@ const setupHero = (isDesktop: boolean) => {
       },
       0.06,
     )
-    // 3. Scroll cue fades immediately
     .to(cue, { autoAlpha: 0, y: 12, duration: 0.12 }, 0)
-    // 4. Subtle camera scale
     .to(doorFrame, { scale: isDesktop ? 1.05 : 1.02, ease: 'none', duration: 1 }, 0)
-    // 5. Ambient glow adjust
     .to(ambient, { opacity: 0.85, ease: 'none', duration: 0.6 }, 0.25)
-    // 6. Header drops down and fades in as doors swing open
     .fromTo(
       header,
       { autoAlpha: 0, yPercent: -100 },
@@ -291,7 +271,6 @@ const setupHero = (isDesktop: boolean) => {
       },
       0.24,
     )
-    // 7. Act 3 (Welcome inside) settles into focus
     .fromTo(
       act3,
       { autoAlpha: 0, y: isDesktop ? 40 : 25, scale: 0.95 },

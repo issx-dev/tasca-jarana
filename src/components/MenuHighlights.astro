@@ -8,7 +8,7 @@ const blackboardDishes = [
     tag: 'Crujiente del día',
     price: '14,50 €',
     description: 'Pesca del día frita en AOVE limpísimo con su punto justo de sal marina y limón de la huerta.',
-    image: '/assets/jarana-img-10.png',
+    image: '/assets/jarana-img-10.webp',
   },
   {
     id: 'pulpo',
@@ -18,7 +18,7 @@ const blackboardDishes = [
     tag: 'Especialidad',
     price: '21,00 €',
     description: 'Pata de pulpo tostada al carbón sobre crema de patata ahumada y aceite de pimentón de la Vera.',
-    image: '/assets/jarana-img-13.png',
+    image: '/assets/jarana-img-13.webp',
   },
   {
     id: 'tosta-lomo',
@@ -28,7 +28,7 @@ const blackboardDishes = [
     tag: 'Ración de la Casa',
     price: '12,00 €',
     description: 'Pan de pueblo tostado al sarmiento con lomo confitado casero, patatas de la casa y jamón.',
-    image: '/assets/jarana-img-12.png',
+    image: '/assets/jarana-img-12.webp',
   },
   {
     id: 'ensaladilla',
@@ -38,7 +38,7 @@ const blackboardDishes = [
     tag: 'Tapeo Clásico',
     price: '8,50 €',
     description: 'Nuestra versión servida en vaso con ventresca, patata pochada, piparras y mahonesa suave.',
-    image: '/assets/jarana-img-11.png',
+    image: '/assets/jarana-img-11.webp',
   },
   {
     id: 'calamar',
@@ -48,7 +48,7 @@ const blackboardDishes = [
     tag: 'Directo de Costa',
     price: '16,50 €',
     description: 'Calamar fresco harinado a la piedra y frito al momento con textura tierna y exterior dorado.',
-    image: '/assets/jarana-img-10.png',
+    image: '/assets/jarana-img-10.webp',
   },
   {
     id: 'brutus',
@@ -58,7 +58,7 @@ const blackboardDishes = [
     tag: 'Helada & Cremosa',
     price: '2,80 €',
     description: 'Servida en copa fina a temperatura perfecta con dos dedos de crema densa.',
-    image: '/assets/jarana-img-03.png',
+    image: '/assets/jarana-img-03.webp',
   },
 ];
 ---
@@ -83,7 +83,6 @@ const blackboardDishes = [
       </div>
     </div>
 
-    <!-- Interactive Blackboard Grid -->
     <div class="blackboard-container" data-blackboard>
       <div class="blackboard-list" role="list">
         {blackboardDishes.map((dish, index) => (
@@ -107,16 +106,14 @@ const blackboardDishes = [
             </div>
             <div class="item-side">
               <span class="item-price">{dish.price}</span>
-              <!-- Mobile inline image -->
               <div class="item-thumb-mobile">
-                <img src={dish.image} alt={dish.name} loading="lazy" decoding="async" />
+                <img src={dish.image} alt={dish.name} width="60" height="60" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
         ))}
       </div>
 
-      <!-- Floating Image Tooltip Preview for Desktop -->
       <div class="floating-dish-preview" data-dish-preview aria-hidden="true">
         <div class="preview-card">
           <img src={blackboardDishes[0].image} alt="" data-preview-img />
@@ -414,7 +411,6 @@ const blackboardDishes = [
 </style>
 
 <script>
-  // Floating Preview Mouse Tracking on Desktop
   const container = document.querySelector<HTMLElement>('[data-blackboard]');
   const preview = document.querySelector<HTMLElement>('[data-dish-preview]');
   const previewImg = document.querySelector<HTMLImageElement>('[data-preview-img]');

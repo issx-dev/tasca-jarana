@@ -1,31 +1,31 @@
 ---
 const galleryItems = [
   {
-    image: '/assets/jarana-img-09.png',
+    image: '/assets/jarana-img-09.webp',
     title: 'La fachada que brilla en la noche',
     category: 'Calle Faura, 16 · Berja',
     className: 'gallery-lead',
   },
   {
-    image: '/assets/jarana-img-04.png',
+    image: '/assets/jarana-img-04.webp',
     title: 'Cañas Brutus en terraza',
     category: 'Cerveza & Grifo',
     className: 'gallery-beer',
   },
   {
-    image: '/assets/jarana-img-14.png',
+    image: '/assets/jarana-img-14.webp',
     title: 'Una mesa que se alarga',
     category: 'Sobremesa & Copas',
     className: 'gallery-table',
   },
   {
-    image: '/assets/jarana-img-06.png',
+    image: '/assets/jarana-img-06.webp',
     title: 'Cocina en directo',
     category: 'Tapas & Brasas',
     className: 'gallery-chef',
   },
   {
-    image: '/assets/jarana-img-07.png',
+    image: '/assets/jarana-img-07.webp',
     title: 'La familia de Jarana',
     category: 'Equipo & Servicio',
     className: 'gallery-team',
@@ -49,7 +49,7 @@ const galleryItems = [
       {galleryItems.map((item) => (
         <figure class={`gallery-figure ${item.className}`} data-gallery-figure>
           <div class="gallery-image-window" data-gallery-media>
-            <img src={item.image} alt={item.title} class="editorial-photo" loading="lazy" decoding="async" />
+            <img src={item.image} alt={item.title} class="editorial-photo" width="436" height="514" loading="lazy" decoding="async" />
             <div class="gallery-overlay-glow"></div>
           </div>
           <figcaption>

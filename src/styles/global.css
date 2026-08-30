@@ -1,23 +1,23 @@
+@import './fonts.css';
 @layer reset, base, components, utilities;
 
 :root {
-  /* Paleta "Noche de Jarana" */
-  --ink: #0c0a08;          /* Asfalto noche de Berja */
-  --ink-deep: #070605;     /* Fondo absoluto */
-  --surface: #151310;      /* Madera oscura y sombras de barra */
-  --surface-elevated: #1c1915; /* Superficie elevada */
-  --surface-card: #221e19; /* Tarjetas y paneles */
+  --ink: #0c0a08;
+  --ink-deep: #070605;
+  --surface: #151310;
+  --surface-elevated: #1c1915;
+  --surface-card: #221e19;
   
-  --paper: #f4ede3;        /* Papel artesano / luz de tiza */
-  --paper-deep: #e5ddd0;   /* Papel tostado */
+  --paper: #f4ede3;
+  --paper-deep: #e5ddd0;
   --bone: #f4ede3;
-  --muted: #968c7e;        /* Texto secundario cálido */
-  --stone: #786f62;        /* Metadatos */
+  --muted: #968c7e;
+  --stone: #786f62;
   
-  --accent: #d99b43;       /* Ámbar y Jerez dorado de la tasca */
-  --accent-light: #ecc583; /* Luz dorada brillante */
-  --accent-dark: #a87228;  /* Tono cobre / brass oscuro */
-  --terracotta: #b84a28;   /* Pimentón de la Vera / tejas */
+  --accent: #d99b43;
+  --accent-light: #ecc583;
+  --accent-dark: #a87228;
+  --terracotta: #b84a28;
   --terracotta-glow: rgba(184, 74, 40, 0.25);
   
   --amber-glow: rgba(217, 155, 67, 0.18);
@@ -25,7 +25,6 @@
   --line-strong: rgba(217, 155, 67, 0.32);
   --dark-line: rgba(217, 155, 67, 0.12);
 
-  /* Sistema Tipográfico con Identidad */
   --font-display: 'Syne', 'Fraunces', Georgia, serif;
   --font-serif: 'Fraunces', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -34,7 +33,6 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-label);
 
-  /* Curvas de aceleración */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -298,7 +296,28 @@
     border: 0;
   }
 
-  /* Editorial warm photography */
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.75rem 1.5rem;
+    background: var(--accent);
+    color: var(--ink-deep);
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transition: top 0.2s ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+    outline: 2px solid var(--paper);
+    outline-offset: 2px;
+  }
+
   .editorial-photo {
     border-radius: 4px;
     filter: saturate(0.92) contrast(1.05);
@@ -309,7 +328,6 @@
     filter: saturate(1.02) contrast(1.08);
   }
 
-  /* Live status dot */
   .live-dot {
     display: inline-block;
     width: 8px;

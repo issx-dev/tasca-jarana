@@ -15,18 +15,7 @@ tasca-jarana-preview.html
 resources/
 
 # Legacy and currently unused visual explorations
-public/assets/closed-door.png
-public/assets/opened-door.png
-public/assets/opening-door.mp4
-public/assets/new-opening-doors.mp4
-public/assets/real-closed-door.png
-public/assets/test-composite-closed.png
 public/assets/door-frames/
-public/assets/jarana-img-02.png
-public/assets/jarana-img-03.png
-public/assets/jarana-img-04.png
-public/assets/jarana-img-06.png
-public/assets/jarana-img-11.png
 
 # Local editor and runtime files
 .DS_Store

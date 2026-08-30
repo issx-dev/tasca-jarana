@@ -2,7 +2,7 @@
   <nav class="site-nav" aria-label="Navegación principal">
     <div class="site-nav-inner">
       <a class="nav-brand" href="/#top" aria-label="Tasca Jarana, volver al inicio">
-        <img src="/assets/logo.png" alt="Tasca Jarana" class="nav-logo-img" width="135" height="46" />
+        <img src="/assets/logo.webp" alt="Tasca Jarana" class="nav-logo-img" width="135" height="46" decoding="async" />
       </a>
 
       <div class="nav-status-badge" data-live-status-pill>
@@ -516,9 +516,7 @@
         if (restoreFocus) {
           try {
             toggle.focus({ preventScroll: true });
-          } catch {
-            // fallback
-          }
+          } catch {}
         }
       };
 
@@ -538,7 +536,6 @@
       document.body.style.overflow = 'hidden';
       toggle.setAttribute('aria-expanded', 'true');
 
-      // Double RAF ensures the element has layout before adding opacity/transform classes
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           drawer.classList.add('is-visible');
@@ -581,7 +578,6 @@
     });
   }
 
-  // Live status calculation for Tasca Jarana (Berja time)
   function updateLiveStatus() {
     const statusTextEl = document.querySelector<HTMLElement>('[data-live-status-text]');
     const statusDotEl = document.querySelector<HTMLElement>('[data-live-status-dot]');
@@ -599,10 +595,8 @@
       let label = 'Cerrado ahora';
 
       if (day === 1) {
-        // Monday: Closed
         label = 'Abre mañana 13:00h';
       } else if (day === 0) {
-        // Sunday: 13:00 to 17:30
         if (timeNum >= 13 && timeNum < 17.5) {
           isOpen = true;
           label = 'Abierto ahora · Berja';
@@ -612,7 +606,6 @@
           label = 'Abre el martes 13:00h';
         }
       } else {
-        // Tuesday to Saturday: 13:00–16:30 & 20:30–00:30
         if ((timeNum >= 13 && timeNum < 16.5) || (timeNum >= 20.5 && timeNum <= 24.5)) {
           isOpen = true;
           label = 'Abierto ahora · Berja';
@@ -635,9 +628,7 @@
         statusDotEl?.classList.add('is-closed');
         drawerDotEl?.classList.add('is-closed');
       }
-    } catch {
-      // Graceful fallback
-    }
+    } catch {}
   }
 
   updateLiveStatus();
