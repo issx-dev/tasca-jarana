@@ -1,0 +1,8 @@
+---
+import Sunburst from './Sunburst.astro';
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+<div class={`cdiv ${className}`} aria-hidden="true">
+  <span></span><Sunburst variant="mini" /><span></span>
+</div>

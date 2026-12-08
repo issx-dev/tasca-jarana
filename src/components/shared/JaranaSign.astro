@@ -29,3 +29,17 @@ const svg = raw
 ---
 
 <Fragment set:html={svg} />
+
+<style is:global>
+  .jarana-sign {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1480 / 358;
+    overflow: visible;
+  }
+  .jarana-sign[preserveAspectRatio='none'] {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+</style>

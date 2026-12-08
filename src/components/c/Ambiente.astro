@@ -1,0 +1,24 @@
+---
+const prints = [
+  { img: 'tap', alt: 'Caña tirándose en el grifo de la barra', cls: 'p1', cap: 'La caña' },
+  { img: 'mesa', alt: 'Mesa llena de cañas, vino y raciones a mitad de la noche', cls: 'p2', cap: 'La mesa' },
+  { img: 'door-day', alt: 'La puerta de Jarana abierta con gente dentro', cls: 'p3', cap: 'La puerta' },
+  { img: 'cook', alt: 'Cocinero de Jarana con dos pescados recién llegados de la lonja', cls: 'p4', cap: 'La lonja' },
+  { img: 'feria', alt: 'El equipo de Jarana en la feria de Berja', cls: 'p5', cap: 'La feria' },
+  { img: 'team', alt: 'Parte del equipo de Jarana dentro del local', cls: 'p6', cap: 'La casa' },
+];
+---
+
+<div class="ambiente" data-collage>
+  <h2 class="ambiente-title mega" aria-label="Ambiente">Ambiente</h2>
+  <div class="ambiente-stage">
+    {prints.map((p, i) => (
+      <figure class={`print ${p.cls}`} data-depth={((i % 3) + 1) * 0.6}>
+        <div class="print-in" data-print-in>
+          <img src={`/img/${p.img}-sm.webp`} srcset={`/img/${p.img}-sm.webp 480w, /img/${p.img}.webp 840w`} sizes="(max-width: 700px) 40vw, 22vw" alt={p.alt} width="480" height="640" loading="lazy" decoding="async" />
+          <figcaption>{p.cap}</figcaption>
+        </div>
+      </figure>
+    ))}
+  </div>
+</div>

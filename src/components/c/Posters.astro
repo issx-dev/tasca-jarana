@@ -1,0 +1,28 @@
+---
+import type { Menu } from '../../api';
+interface Props { menu: Menu }
+const { menu } = Astro.props;
+const all = menu.sections.flatMap((s) => s.items);
+const pick = (img: string) => all.find((i) => i.image === `/img/${img}.webp`);
+const list = [
+  { key: 'dish-chanquetes', cls: 'pos-a', w: 840, h: 1028 },
+  { key: 'dish-tosta', cls: 'pos-b', w: 840, h: 1028 },
+  { key: 'dish-pulpo', cls: 'pos-c', w: 633, h: 1028 },
+].map((p) => ({ ...p, item: pick(p.key)! })).filter((p) => p.item);
+---
+
+<section class="posters" aria-label="Platos de la casa">
+  {list.map((p) => (
+    <article class={`poster ${p.cls}`} data-poster>
+      <div class="poster-photo">
+        <img src={`/img/${p.key}.webp`} srcset={`/img/${p.key}-sm.webp 480w, /img/${p.key}.webp ${p.w}w`} sizes="(max-width: 800px) 80vw, 34vw" alt={p.item.name} width={p.w} height={p.h} loading="lazy" decoding="async" />
+      </div>
+      <h3 class="poster-word" aria-hidden="true">{p.item.name.split(' ')[0]}</h3>
+      <div class="poster-info">
+        <p class="poster-name">{p.item.name}</p>
+        <p class="poster-desc">{p.item.description}</p>
+        <p class="poster-price tabular">{p.item.priceLabel} €</p>
+      </div>
+    </article>
+  ))}
+</section>

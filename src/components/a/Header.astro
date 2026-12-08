@@ -62,7 +62,7 @@ const { afterPortal = false, home = '/' } = Astro.props;
     transition: color 200ms var(--ease-out);
   }
 
-  .a-brand-sign {
+  :global(.a-brand-sign) {
     width: 8.5rem;
     height: auto;
     filter: drop-shadow(0 0 6px rgb(255 214 160 / 0.35));
@@ -116,7 +116,7 @@ const { afterPortal = false, home = '/' } = Astro.props;
   @media (max-width: 860px) {
     .a-nav, .a-header-cta { display: none; }
     .a-header { justify-content: center; height: 3.75rem; }
-    .a-brand-sign { width: 7.25rem; }
+    :global(.a-brand-sign) { width: 7.25rem; }
 
     .a-dock {
       position: fixed;

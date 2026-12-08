@@ -1,0 +1,36 @@
+---
+import { site } from '../../data/site';
+---
+
+<div class="mast">
+  <div class="mast-dateline" data-arrive>
+    <span class="mast-paper">El parte de la lonja</span>
+    <time class="mast-date tabular" data-today datetime="">&nbsp;</time>
+    <p class="mast-status" data-open-status data-open="false">
+      <span class="mast-dot" aria-hidden="true"></span>
+      <span data-open-label>Mirando el reloj</span>
+      <span data-open-detail class="mast-status-detail tabular"></span>
+    </p>
+  </div>
+  <h1 class="mast-title" data-arrive>Jarana</h1>
+  <div class="mast-foot" data-arrive>
+    <p class="mast-tag">
+      Tasca &amp; copas con el producto de la lonja almeriense, la caña bien tirada y la sobremesa sin prisa.
+      <span class="mast-place">Berja · {site.street}</span>
+    </p>
+    <div class="mast-cta">
+      <a class="btn btn--ink" href="#reservar">Reservar mesa</a>
+      <a class="btn btn--line" href="#carta">Ver la carta</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const el = document.querySelector<HTMLTimeElement>('[data-today]');
+  if (el) {
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    el.textContent = fmt.format(now).replace(/^./, (c) => c.toUpperCase());
+    el.dateTime = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(now);
+  }
+</script>

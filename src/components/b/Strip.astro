@@ -1,0 +1,56 @@
+---
+import Print from './Print.astro';
+const shots = [
+  { name: 'tap', alt: 'Caña tirándose en el grifo de la barra', caption: 'La caña, a dos dedos de espuma.', tone: 'ink' },
+  { name: 'mesa', alt: 'Mesa llena de cañas, vino y raciones a mitad de la noche', caption: 'Cañas, vino y raciones a mitad de la noche.', tone: 'warm' },
+  { name: 'door-day', alt: 'La puerta de Jarana abierta con gente dentro', caption: 'Puerta abierta y gente dentro.', tone: 'warm' },
+  { name: 'feria', alt: 'El equipo de Jarana en la feria de Berja', caption: 'El equipo en la feria de Berja.', tone: 'warm' },
+] as const;
+---
+
+<section class="strip" aria-labelledby="strip-h">
+  <div class="wrap strip-head">
+    <h2 id="strip-h" class="display strip-h">Así se come <em>aquí</em></h2>
+    <div class="strip-ctl">
+      <button type="button" class="arrow" data-strip-prev aria-label="Fotos anteriores">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="arrow" data-strip-next aria-label="Fotos siguientes">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="strip-rail" data-strip tabindex="0" role="region" aria-label="Fotos de la casa, desplaza en horizontal">
+    <ul>
+      {shots.map((s, i) => (
+        <li class={`slide slide--${i}`}>
+          <Print name={s.name} tone={s.tone} alt={s.alt} caption={s.caption} ratio="4 / 5" sizes="300px" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-strip]');
+  if (rail) {
+    const step = () => (rail.querySelector('li')?.getBoundingClientRect().width ?? 280) + 28;
+    document.querySelector('[data-strip-prev]')?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    document.querySelector('[data-strip-next]')?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    let down = false, sx = 0, sl = 0, moved = false;
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 4) { moved = true; rail.classList.add('is-drag'); }
+      rail.scrollLeft = sl - dx;
+    });
+    const end = () => { if (!down) return; down = false; rail.classList.remove('is-drag'); };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  }
+</script>

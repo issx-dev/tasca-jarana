@@ -105,10 +105,18 @@ const setupPortal = (root: HTMLElement) => {
     const r = FACADE.interiorRect;
     const holeW = (W * h.w) / 100;
     const holeH = (H * h.h) / 100;
+    // Aim slightly above the hole centre: more bar and shelves, less doormat.
+    const focusY = h.y + h.h / 2 - 5;
     const cx = left + (W * (h.x + h.w / 2)) / 100;
-    const cy = top + (H * (h.y + h.h / 2)) / 100;
+    const cy = top + (H * focusY) / 100;
     cam.sNear = Math.max(vw() / holeW, vh() / holeH) * 1.35;
-    const cover = Math.max(vw() / ((W * r.w) / 100), vh() / ((H * r.h) / 100)) * 1.08;
+    // The far plane scales around the hole centre, which then sits at the viewport centre:
+    // every edge of the sharp interior crop must stay beyond the matching viewport edge.
+    const hcx = h.x + h.w / 2;
+    const hcy = focusY;
+    const reach = Math.min(hcx - r.x, r.x + r.w - hcx) / 100;
+    const reachY = Math.min(hcy - r.y, r.y + r.h - hcy) / 100;
+    const cover = Math.max(vw() / 2 / (W * reach), vh() / 2 / (H * reachY)) * 1.04;
     cam.sFar = Math.max(cam.sNear * 0.8, cover);
     cam.dx = vw() / 2 - cx;
     cam.dy = vh() / 2 - cy;

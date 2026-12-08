@@ -1,0 +1,53 @@
+---
+import { site, hoursSummary } from '../../data/site';
+import type { Venue } from '../../api';
+interface Props { venue: Venue }
+const { venue } = Astro.props;
+---
+
+<section class="ads wrap" id="donde" aria-labelledby="ads-h">
+  <div class="rule-head">
+    <h2 id="ads-h" class="display ads-h">Cómo dar <em>con nosotros</em></h2>
+  </div>
+
+  <div class="ads-grid">
+    <article class="ad ad--hours" aria-labelledby="ad-h1">
+      <h3 id="ad-h1" class="ad-title">Horario</h3>
+      <ul class="ad-hours">
+        {hoursSummary.map((h) => (
+          <li class={h.time === 'Cerrado' ? 'is-closed' : ''}>
+            <span class="line-name">{h.days}</span>
+            <span class="line-dots" aria-hidden="true"></span>
+            <span class="line-price tabular">{h.time}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="ad-status" data-open-status data-open="false">
+        <span class="mast-dot" aria-hidden="true"></span>
+        <span data-open-label>Mirando el reloj</span>
+        <span data-open-detail class="tabular"></span>
+      </p>
+    </article>
+
+    <article class="ad ad--where" aria-labelledby="ad-h2">
+      <h3 id="ad-h2" class="ad-title">Dónde</h3>
+      <address class="ad-address">
+        {venue.address.street}<br />
+        {venue.address.postalCode} {venue.address.city}<br />
+        {venue.address.region}
+      </address>
+      <a class="ad-link" href={venue.mapsUrl} target="_blank" rel="noopener">Cómo llegar<span class="sr-only"> (abre Google Maps)</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </article>
+
+    <article class="ad ad--talk" aria-labelledby="ad-h3">
+      <h3 id="ad-h3" class="ad-title">Hablar con la casa</h3>
+      <ul class="ad-contact">
+        <li><a href={site.phoneHref} class="tabular">{site.phone}</a><span>Llamada</span></li>
+        <li><a href={venue.whatsapp} target="_blank" rel="noopener">WhatsApp</a><span>Mensaje</span></li>
+        <li><a href={venue.instagram} target="_blank" rel="noopener">{site.instagram}</a><span>Instagram</span></li>
+      </ul>
+    </article>
+  </div>
+</section>

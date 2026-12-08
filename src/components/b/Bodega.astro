@@ -1,0 +1,23 @@
+---
+import type { MenuSection } from '../../api';
+interface Props { section: MenuSection }
+const { section } = Astro.props;
+---
+
+<div class="bodega">
+  <div class="bodega-in">
+    <h2 class="display bodega-h">La bodega <em>y la barra</em></h2>
+    <ul class="bodega-list">
+      {section.items.map((it) => (
+        <li>
+          <p class="line">
+            <span class="line-name">{it.name}</span>
+            <span class="line-dots" aria-hidden="true"></span>
+            <span class="line-price tabular">{it.priceLabel}</span>
+          </p>
+          <p class="line-desc">{it.description}{it.note && <em> · {it.note}</em>}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
