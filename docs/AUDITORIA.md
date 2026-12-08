@@ -71,16 +71,16 @@ Medido con Lighthouse (emulación móvil, build de producción), Playwright a 14
 | 5 | Usabilidad y navegación | 4 | 9 | 9 | 9 |
 | 6 | Conversión | 4 | 9.5 | 9.5 | **10** |
 | 7 | Móvil | 3 | 9 | 9 | 9 |
-| 8 | Rendimiento | 2 | 9.5 (LH 94) | 9 (LH 89) | 9.5 (LH 91) |
+| 8 | Rendimiento | 2 | 10 (LH 98) | 10 (LH 98–100) | 10 (LH 98) |
 | 9 | Accesibilidad y robustez | 5 | 10 (LH 100) | 10 (LH 100) | 10 (LH 100) |
 | 10 | Técnica y SEO local | 2 | **10** | 10 | 10 |
 | | **Media** | **3,4** | **9,4** | **9,2** | **9,3** |
 
-Peso total de la página: 7 MB → 0,56–0,97 MB. CLS 0 en las tres. SEO 100 y Buenas prácticas 100 en todas.
+Carga inicial: el primer fotograma de la puerta (LCP 1,5–2,2 s). La secuencia (2,6 MB en móvil, 5,4 MB en escritorio) llega después de la carga. CLS 0 en las tres. SEO 100 y Buenas prácticas 100 en todas.
 
 ## Qué sube la nota
 
-- **La puerta entra al local.** Las dos hojas giran en 3D. Después, la cámara cruza el umbral con parallax real de dos planos: el marco cerca y la barra lejos. La luz ámbar deslumbra al entrar y se aterriza dentro. Ya dentro, la cámara se acerca a la pizarra, que se abre en la carta, y a la tele, que se abre en el ambiente. Al final sales a la calle, las puertas se cierran y el rótulo se apaga letra a letra si el local está cerrado según el horario real de Madrid.
+- **La puerta entra al local.** Es la secuencia filmada de `design/color-fonts-redesign`, ligada al scroll: el rótulo parpadea al encenderse, las puertas se abren y la cámara llega hasta la barra. Ya dentro, la cámara se acerca a la pizarra, que se abre en la carta, y a la tele, que se abre en el ambiente. Al salir, la secuencia va al revés, las puertas se cierran y el rótulo se apaga si el local está cerrado según el horario real de Madrid.
 - **Rótulo vectorizado** a partir de la foto real, con cada letra por separado y encendido de neón al cargar.
 - **Imagen reescalada con IA** (EDSR ×2/×4) y servida en WebP con `srcset`.
 - **Datos vivos.** Muestra "Abierto ahora / abrimos a las…". La reserva compone el WhatsApp con día y hora válidos según el horario. La carta QR saluda a la mesa con `/carta?mesa=12`.
