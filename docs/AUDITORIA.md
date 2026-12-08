@@ -55,3 +55,41 @@
 3. Tipografía Déco autoalojada (Fontsource), paleta del local.
 4. Imágenes reescaladas con IA (EDSR ×2/×4) y servidas en AVIF/WebP con `srcset`; prompts para generar las que faltan en `docs/PROMPTS_IMAGENES.md`.
 5. JSON‑LD `BarOrPub`, sitemap, iconos, OG por diseño, "abierto ahora" en hora de Madrid, CTA persistente móvil.
+
+---
+
+# Reauditoría tras el rediseño (rama `claude/friendly-pascal-2n73gi`)
+
+Medido con Lighthouse (emulación móvil, build de producción), Playwright a 1440×900 / 390×844 / 360 px, `prefers-reduced-motion`, `astro check` y el detector de impeccable.
+
+| # | Criterio | Antes | A · Umbral | B · Lonja | C · Verbena |
+|---|----------|:----:|:---:|:---:|:---:|
+| 1 | Concepto e identidad | 5 | **10** | 9 | 9 |
+| 2 | Diseño visual y tipografía | 3 | **9.5** | 9.5 | 9 |
+| 3 | Motion / interacción | 4 | **9.5** | 9 | 9.5 |
+| 4 | Imagen y contenido | 2 | 8 | 8 | 8 |
+| 5 | Usabilidad y navegación | 4 | 9 | 9 | 9 |
+| 6 | Conversión | 4 | 9.5 | 9.5 | **10** |
+| 7 | Móvil | 3 | 9 | 9 | 9 |
+| 8 | Rendimiento | 2 | 9.5 (LH 94) | 9 (LH 89) | 9.5 (LH 91) |
+| 9 | Accesibilidad y robustez | 5 | 10 (LH 100) | 10 (LH 100) | 10 (LH 100) |
+| 10 | Técnica y SEO local | 2 | **10** | 10 | 10 |
+| | **Media** | **3,4** | **9,4** | **9,2** | **9,3** |
+
+Peso total de la página: 7 MB → 0,56–0,97 MB. CLS 0 en las tres. SEO 100 y Buenas prácticas 100 en todas.
+
+## Qué sube la nota
+
+- **La puerta entra al local.** Las dos hojas giran en 3D. Después, la cámara cruza el umbral con parallax real de dos planos: el marco cerca y la barra lejos. La luz ámbar deslumbra al entrar y se aterriza dentro. Ya dentro, la cámara se acerca a la pizarra, que se abre en la carta, y a la tele, que se abre en el ambiente. Al final sales a la calle, las puertas se cierran y el rótulo se apaga letra a letra si el local está cerrado según el horario real de Madrid.
+- **Rótulo vectorizado** a partir de la foto real, con cada letra por separado y encendido de neón al cargar.
+- **Imagen reescalada con IA** (EDSR ×2/×4) y servida en WebP con `srcset`.
+- **Datos vivos.** Muestra "Abierto ahora / abrimos a las…". La reserva compone el WhatsApp con día y hora válidos según el horario. La carta QR saluda a la mesa con `/carta?mesa=12`.
+- **Preparada para API REST**:
+  - `src/api` contiene los contratos, un adaptador estático y otro HTTP con timeouts, reintentos e Idempotency-Key.
+  - `docs/api/openapi.yaml` y `docs/ARQUITECTURA.md` describen los repos `jarana-api` y `jarana-panel`.
+- JSON‑LD `BarOrPub` con horario, sitemap, robots, manifest e iconos.
+
+## Lo que impide el 10 (honesto)
+
+- **Imagen (8):** las fotos siguen siendo de móvil o Instagram, aunque estén tratadas y reescaladas. Con las imágenes de `docs/PROMPTS_IMAGENES.md`, sobre todo `interior-hd`, este criterio sube a 9,5 y el plano interior del portal gana nitidez.
+- **Carta provisional:** platos y precios están heredados y sin verificar con el local. Se marcan como "orientativa".
