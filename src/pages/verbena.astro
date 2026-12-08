@@ -22,7 +22,7 @@ const [menu, venue] = await Promise.all([api().menu(), api().venue()]);
 const phrases = ['La caña bien tirada', 'Pescaíto de la lonja', 'Vermut de grifo', 'Sobremesa sin prisa'];
 ---
 
-<BaseLayout design="c" title="Tasca Jarana — Hoy toca Jarana · Berja" themeColor="#0c0b0a">
+<BaseLayout portal design="c" title="Tasca Jarana — Hoy toca Jarana · Berja" themeColor="#0c0b0a">
   <a class="skip-link" href="#ronda">Saltar a la carta</a>
 
   <DoorPortal length={3.6} cue="Desliza y pasa">

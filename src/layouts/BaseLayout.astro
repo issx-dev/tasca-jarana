@@ -10,6 +10,8 @@ interface Props {
   /** Extra class on <html> so each design can scope its tokens. */
   design?: string;
   noindex?: boolean;
+  /** Page opens with the door scene: preload its first frame. */
+  portal?: boolean;
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   themeColor = '#0b0a09',
   design = 'a',
   noindex = false,
+  portal = false,
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.origin : Astro.url.origin;
@@ -90,7 +93,12 @@ const jsonLd = {
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" as="image" href="/img/facade-1600.webp" imagesrcset="/img/facade-1600.webp 1600w, /img/facade-2400.webp 2400w, /img/facade-3200.webp 3200w" imagesizes="(orientation: portrait) 255vw, max(100vw, 178svh)" fetchpriority="high" />
+    {portal && (
+      <>
+        <link rel="preload" as="image" href="/door/l/001.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/door/p/001.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+      </>
+    )}
 
     <script is:inline>
       document.documentElement.classList.replace('no-js', 'js');
