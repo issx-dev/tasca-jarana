@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /disenos
+Sitemap: https://tasca-jarana.pages.dev/sitemap-index.xml

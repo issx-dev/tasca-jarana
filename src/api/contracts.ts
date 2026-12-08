@@ -94,7 +94,7 @@ export interface Availability {
   slots: Array<{ time: string; available: boolean }>;
 }
 
-/** A physical table, reached by scanning its QR (`/mesa/{token}`). */
+/** A physical table, reached by scanning its QR (`/carta?mesa={token}`). */
 export interface Table {
   id: Id;
   label: string;
@@ -138,6 +138,8 @@ export type ApiErrorCode =
   | 'rate_limited'
   | 'unavailable'
   | 'not_enabled'
+  | 'unauthorized'
+  | 'forbidden'
   | 'server';
 
 export interface Features {

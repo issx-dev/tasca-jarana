@@ -1,0 +1,107 @@
+---
+/**
+ * QR menu. Printed QR codes point here: /carta?mesa=<token>
+ * Beta: greets the table and shows the menu. When `features.ordering` is on
+ * (jarana-api), the same page will let guests send a comanda for their table.
+ */
+import '@fontsource/poiret-one';
+import '@fontsource-variable/jost';
+import '../styles/a.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/a/Header.astro';
+import MenuBoard from '../components/a/MenuBoard.astro';
+import JaranaSign from '../components/shared/JaranaSign.astro';
+import { api } from '../api';
+import { site } from '../data/site';
+
+const menu = await api().menu();
+---
+
+<BaseLayout
+  design="a"
+  title="La carta — Tasca Jarana, Berja"
+  description="La carta de Tasca Jarana: pescaíto de la lonja, raciones de barra, vermut, cañas y vinos de la Contraviesa. Calle Faura 16, Berja."
+>
+  <Header home="/" />
+  <main class="qr">
+    <header class="qr-head wrap">
+      <JaranaSign decorative id="qr" class="qr-sign" />
+      <p class="qr-table caps" data-qr-table hidden>
+        <span data-qr-table-label></span>
+      </p>
+      <h1 class="deco">La carta</h1>
+      <p class="qr-status" data-open-status>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-open-label></span>
+        <span data-open-detail></span>
+      </p>
+    </header>
+    <MenuBoard menu={menu} compact />
+    <aside class="qr-call wrap">
+      <p>¿Te ayudamos a elegir? Levanta la mano o <a href={site.phoneHref}>llama a barra</a>.</p>
+    </aside>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../scripts/status';
+  import { api } from '../api';
+
+  const token = new URLSearchParams(location.search).get('mesa');
+  const host = document.querySelector<HTMLElement>('[data-qr-table]');
+  if (token && host) {
+    api()
+      .table(token)
+      .then((table) => {
+        host.querySelector('[data-qr-table-label]')!.textContent = `${table.label} · bienvenidos`;
+        host.hidden = false;
+        sessionStorage.setItem('jarana:mesa', table.token);
+      })
+      .catch(() => {});
+  }
+</script>
+
+<style>
+  .qr {
+    padding-top: 6rem;
+    background: var(--slate);
+    min-height: 100svh;
+  }
+  .qr-head {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding-block: 2rem 1rem;
+    text-align: center;
+  }
+  .qr-sign {
+    width: min(70vw, 18rem);
+    color: var(--ivory);
+    filter: drop-shadow(0 0 10px rgb(255 214 160 / 0.4));
+  }
+  .qr-head h1 {
+    font-size: clamp(3rem, 12vw, 6rem);
+    line-height: 1;
+  }
+  .qr-table {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--brass);
+    color: var(--brass-hi);
+  }
+  .qr-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ivory-dim);
+    font-size: 0.9375rem;
+  }
+  .qr-call {
+    padding-block: 0 8rem;
+    text-align: center;
+    color: var(--ivory-dim);
+  }
+  .qr-call a { color: var(--brass-hi); }
+  @media (max-width: 860px) {
+    .qr { padding-top: 4rem; }
+  }
+</style>

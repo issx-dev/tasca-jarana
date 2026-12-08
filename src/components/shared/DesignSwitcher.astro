@@ -65,13 +65,17 @@ const designs = [
     color: rgb(255 255 255 / 0.5) !important;
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 860px) {
     .switcher {
       left: auto;
-      right: 0.75rem;
+      right: 0.5rem;
+      bottom: auto;
+      top: calc(env(safe-area-inset-top) + 0.5rem);
       translate: none;
-      bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 64px);
+      padding: 3px;
+      font-size: 11px;
     }
+    .switcher a { min-height: 28px; padding: 0 9px; }
     .switcher-all { display: none !important; }
   }
 </style>

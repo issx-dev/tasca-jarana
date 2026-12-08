@@ -1,0 +1,502 @@
+---
+import '@fontsource/poiret-one';
+import '@fontsource-variable/jost';
+import '../styles/a.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DoorPortal from '../components/shared/DoorPortal.astro';
+import InteriorShot from '../components/shared/InteriorShot.astro';
+import DoorExit from '../components/shared/DoorExit.astro';
+import DesignSwitcher from '../components/shared/DesignSwitcher.astro';
+import Header from '../components/a/Header.astro';
+import Ornament from '../components/a/Ornament.astro';
+import MenuBoard from '../components/a/MenuBoard.astro';
+import Reserve from '../components/a/Reserve.astro';
+import Visit from '../components/a/Visit.astro';
+import { api } from '../api';
+import { site } from '../data/site';
+
+const [menu, venue] = await Promise.all([api().menu(), api().venue()]);
+
+const signatures = [
+  {
+    img: '/img/dish-chanquetes.webp',
+    w: 840,
+    h: 1028,
+    name: 'Chanquetes con limón',
+    line: 'El aperitivo que se pide sin mirar la carta.',
+    body: 'Fritura limpia en aceite de oliva, sal gorda y limón de la tierra. Con una caña al lado, es Berja en un plato.',
+  },
+  {
+    img: '/img/dish-pulpo.webp',
+    w: 633,
+    h: 1028,
+    name: 'Pulpo a la brasa',
+    line: 'Tierno por dentro, marcado por fuera.',
+    body: 'Brasa, pimentón de la Vera y una parmentier que se termina con pan. Para el centro de la mesa, o no.',
+  },
+  {
+    img: '/img/dish-tosta.webp',
+    w: 840,
+    h: 1028,
+    name: 'Tosta de lomo en manteca',
+    line: 'La receta de siempre, sin tocarla.',
+    body: 'Pan de pueblo al sarmiento, lomo confitado en manteca y patatas de la casa. Para empezar o para terminar.',
+  },
+];
+
+const ambience = [
+  { img: '/img/tap.webp', w: 632, h: 846, cap: 'La caña, con su espuma de dos dedos' },
+  { img: '/img/mesa.webp', w: 840, h: 1028, cap: 'Las mesas se llenan solas' },
+  { img: '/img/door-day.webp', w: 856, h: 1116, cap: 'La puerta abierta a Calle Faura' },
+  { img: '/img/feria.webp', w: 638, h: 846, cap: 'La familia Jarana, en feria' },
+  { img: '/img/team.webp', w: 1410, h: 1906, cap: 'El equipo, detrás de la barra' },
+  { img: '/img/cook.webp', w: 644, h: 844, cap: 'Lo que llega de la lonja' },
+];
+---
+
+<BaseLayout
+  design="a"
+  title="Tasca Jarana — Tasca & copas en Berja"
+  description="Pasa, que hoy toca Jarana. Tasca en Calle Faura 16, Berja: pescaíto de la lonja almeriense, raciones al centro, la caña bien tirada y sobremesa sin prisa. Reserva por WhatsApp."
+>
+  <a class="skip-link" href="#casa">Saltar la entrada</a>
+  <Header afterPortal />
+
+  <main id="top">
+    <DoorPortal id="entrada" length={3.4} cue="Desliza para entrar">
+      <div slot="arrival" class="a-arrival">
+        <p class="a-arrival-status caps" data-arrive data-open-status>
+          <span class="dot" aria-hidden="true"></span>
+          <span data-open-label>Calle Faura, 16</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span data-open-detail>Berja</span>
+        </p>
+        <h1 class="deco a-arrival-title" data-arrive>
+          <span>Pasa,</span>
+          <span>que hoy toca <em>Jarana</em></span>
+        </h1>
+        <p class="a-arrival-lede" data-arrive>
+          Pescaíto de la lonja, raciones al centro, la caña bien tirada y una sobremesa que no mira el reloj.
+        </p>
+        <div class="a-arrival-actions" data-arrive>
+          <a class="btn" href="#reservar">Reservar mesa</a>
+          <a class="btn btn-ghost" href="#carta">Ver la pizarra</a>
+        </div>
+      </div>
+      <p slot="hud" class="a-hud caps">Berja · Almería</p>
+    </DoorPortal>
+
+    <section class="a-casa" id="casa" aria-labelledby="casa-title">
+      <div class="wrap a-casa-grid">
+        <div class="a-casa-copy">
+          <Ornament variant="mark" />
+          <h2 class="deco a-h2" id="casa-title">Una tasca de las de antes, con la puerta abierta a Calle Faura.</h2>
+          <p class="a-lede">
+            En Jarana se viene a picar de pie en la barra o a alargar la mesa hasta que alguien pide la última. No hay más ceremonia que esa.
+          </p>
+          <p>
+            La cocina va con lo que trae la lonja de Almería cada mañana: chanquetes, calamar de potera, pulpo para la brasa. Detrás de la barra, la caña se tira con calma, el vermut sale del grifo y los vinos vienen de la Contraviesa, a media hora de aquí.
+          </p>
+          <ul class="a-casa-facts" role="list">
+            <li><span class="caps">Cocina</span>Lonja y mercado, al día</li>
+            <li><span class="caps">Barra</span>Caña, vermut y vino de la tierra</li>
+            <li><span class="caps">Mesa</span>Raciones para el centro</li>
+          </ul>
+        </div>
+        <figure class="a-arch a-arch-tall">
+          <img src="/img/cook.webp" srcset="/img/cook-sm.webp 480w, /img/cook.webp 644w" sizes="(max-width: 800px) 80vw, 30vw" width="644" height="844" alt="Cocinero de Jarana con dos pescados recién llegados de la lonja" loading="lazy" decoding="async" />
+          <figcaption class="caps">Lo que entra por la mañana, sale por la noche</figcaption>
+        </figure>
+        <figure class="a-arch a-arch-small">
+          <img src="/img/team-sm.webp" width="480" height="649" alt="Parte del equipo de Jarana dentro del local" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </section>
+
+    <InteriorShot target="pizarra" id="carta" label="Mira la pizarra" class="a-shot">
+      <div slot="panel" class="a-board-intro">
+        <div class="a-board-intro-inner">
+          <Ornament />
+          <h2 class="deco a-board-title">La pizarra</h2>
+          <p>Lo de siempre y lo que ha traído hoy la lonja.</p>
+        </div>
+      </div>
+    </InteriorShot>
+
+    <MenuBoard menu={menu} />
+
+    <section class="a-signatures" aria-labelledby="sig-title">
+      <div class="wrap">
+        <h2 class="deco a-h2 a-center" id="sig-title">Tres que no fallan</h2>
+        <div class="a-sig-list">
+          {signatures.map((s, i) => (
+            <article class:list={['a-sig', { 'is-flipped': i % 2 === 1 }]}>
+              <figure class="a-sig-figure">
+                <img src={s.img} width={s.w} height={s.h} alt={s.name} loading="lazy" decoding="async" />
+              </figure>
+              <div class="a-sig-copy">
+                <h3 class="deco">{s.name}</h3>
+                <p class="a-sig-line">{s.line}</p>
+                <p>{s.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <InteriorShot target="tv" id="ambiente" label="La tele no se apaga" class="a-shot">
+      <div slot="panel" class="a-board-intro a-tv-intro">
+        <div class="a-board-intro-inner">
+          <Ornament />
+          <h2 class="deco a-board-title">Ambiente</h2>
+          <p>Así se ve Jarana un día cualquiera.</p>
+        </div>
+      </div>
+    </InteriorShot>
+
+    <section class="a-ambience" aria-label="Fotos del ambiente">
+      <div class="wrap a-ambience-grid">
+        {ambience.map((p, i) => (
+          <figure class={`a-print a-print-${i + 1}`}>
+            <img src={p.img} width={p.w} height={p.h} alt={p.cap} loading="lazy" decoding="async" />
+            <figcaption>{p.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="a-insta">
+        Más noches en <a href={venue.instagram} target="_blank" rel="noopener noreferrer">{site.instagram}</a>
+      </p>
+    </section>
+
+    <Reserve />
+    <Visit />
+
+    <DoorExit id="salida">
+      <div class="a-exit">
+        <p class="caps" data-exit-message data-exit-status>Calle Faura, 16 · Berja</p>
+        <p class="deco a-exit-title" data-exit-message>Hasta la próxima ronda.</p>
+        <a class="btn" href="#reservar" data-exit-message>Reservar mesa</a>
+      </div>
+    </DoorExit>
+  </main>
+
+  <footer class="a-footer">
+    <div class="wrap a-footer-row">
+      <p>© {new Date().getFullYear()} Tasca Jarana · {site.street}, {site.postalCode} {site.city} ({site.region})</p>
+      <p><a href={site.phoneHref}>{site.phone}</a> · <a href={venue.instagram} target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="/carta">Carta QR</a></p>
+    </div>
+  </footer>
+
+  <DesignSwitcher current="a" />
+</BaseLayout>
+
+<script>
+  import '../scripts/status';
+</script>
+
+<style>
+  /* ---------- Arrival (inside the portal) ---------- */
+  .a-arrival {
+    place-self: center;
+    width: min(100% - 2.5rem, 62rem);
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    padding-block: 4rem;
+  }
+  .a-arrival-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ivory-dim);
+  }
+  .a-arrival-status .sep { opacity: 0.5; }
+  .a-arrival-title {
+    display: grid;
+    font-size: clamp(3rem, 9.5vw, 8.5rem);
+    line-height: 0.95;
+    color: var(--ivory);
+    text-shadow: 0 2px 40px rgb(0 0 0 / 0.55);
+  }
+  .a-arrival-title span:first-child {
+    font-size: 0.55em;
+    color: var(--brass-hi);
+  }
+  .a-arrival-title em {
+    font-style: normal;
+    color: var(--brass-hi);
+    text-shadow: 0 0 24px rgb(255 207 138 / 0.45);
+  }
+  .a-arrival-lede {
+    max-width: 34rem;
+    color: var(--ivory-dim);
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+  }
+  .a-arrival-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2rem;
+    margin-top: 0.5rem;
+  }
+  .a-hud { color: var(--ivory-dim); }
+
+  /* ---------- Shared type ---------- */
+  .a-h2 {
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    color: var(--ivory);
+  }
+  .a-center { text-align: center; }
+  .a-lede {
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    color: var(--ivory);
+    line-height: 1.5;
+  }
+
+  /* ---------- La casa ---------- */
+  .a-casa {
+    position: relative;
+    padding-block: clamp(6rem, 14vw, 12rem);
+    background:
+      radial-gradient(60rem 40rem at 85% 10%, rgb(201 162 90 / 0.08), transparent 70%),
+      var(--night);
+  }
+  .a-casa-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .a-casa-copy {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 38rem;
+    color: var(--ivory-dim);
+  }
+  .a-casa-copy .a-h2 { max-width: 16ch; }
+  .a-casa-facts {
+    display: grid;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .a-casa-facts li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ivory);
+  }
+  .a-casa-facts .caps { color: var(--brass); padding-top: 0.2rem; }
+
+  .a-arch {
+    position: relative;
+    margin: 0;
+  }
+  .a-arch img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 999px 999px 0 0;
+    filter: grayscale(1) contrast(1.08) brightness(0.95) sepia(0.18);
+  }
+  .a-arch::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px 999px 0 0;
+    pointer-events: none;
+  }
+  .a-arch figcaption {
+    margin-top: 1.25rem;
+    color: var(--ivory-faint);
+  }
+  .a-arch-small { width: 62%; justify-self: end; }
+  .a-arch-small img { aspect-ratio: 4 / 5; }
+
+  @media (min-width: 900px) {
+    .a-casa-grid {
+      grid-template-columns: 1.1fr 0.8fr 0.5fr;
+      grid-template-rows: auto auto;
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+    .a-casa-copy { grid-row: 1 / span 2; align-self: center; }
+    .a-arch-tall { grid-column: 2; grid-row: 1 / span 2; }
+    .a-arch-small { grid-column: 3; grid-row: 2; width: 100%; margin-bottom: 4rem; }
+  }
+
+  /* ---------- Interior shots ---------- */
+  :global(.a-shot) { --shot-bg: var(--slate); }
+  .a-board-intro {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(80% 60% at 50% 40%, rgb(255 255 255 / 0.05), transparent 70%),
+      var(--slate);
+    text-align: center;
+  }
+  .a-tv-intro { background: radial-gradient(70% 50% at 50% 45%, #1c1a17, #050505); }
+  .a-board-intro-inner {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+    padding: 2rem;
+    color: var(--ivory-dim);
+  }
+  .a-board-title {
+    font-size: clamp(4rem, 13vw, 11rem);
+    line-height: 0.9;
+    color: var(--ivory);
+  }
+
+  /* ---------- Signatures ---------- */
+  .a-signatures {
+    padding-block: clamp(6rem, 12vw, 10rem);
+    background: var(--night);
+  }
+  .a-sig-list {
+    display: grid;
+    gap: clamp(4rem, 9vw, 8rem);
+    margin-top: clamp(3rem, 7vw, 6rem);
+  }
+  .a-sig {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .a-sig-figure {
+    position: relative;
+    margin: 0;
+    width: min(100%, 26rem);
+    justify-self: center;
+  }
+  .a-sig-figure::after {
+    content: '';
+    position: absolute;
+    inset: 0.9rem;
+    border: 1px solid rgb(230 201 138 / 0.55);
+    pointer-events: none;
+  }
+  .a-sig-figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.9) contrast(1.05);
+  }
+  .a-sig-copy {
+    display: grid;
+    gap: 1rem;
+    max-width: 30rem;
+    color: var(--ivory-dim);
+  }
+  .a-sig-copy h3 {
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    color: var(--ivory);
+  }
+  .a-sig-line {
+    color: var(--brass-hi);
+    font-size: 1.125rem;
+  }
+  @media (min-width: 860px) {
+    .a-sig { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); }
+    .a-sig-figure { justify-self: end; }
+    .a-sig.is-flipped .a-sig-figure { order: 2; justify-self: start; }
+    .a-sig.is-flipped .a-sig-copy { justify-self: end; }
+  }
+
+  /* ---------- Ambience ---------- */
+  .a-ambience {
+    padding-block: clamp(5rem, 10vw, 9rem);
+    background: radial-gradient(70rem 40rem at 50% 0%, #15130f, var(--night) 70%);
+  }
+  .a-ambience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+  .a-print {
+    margin: 0;
+    padding: 0.6rem 0.6rem 0;
+    background: #e9dfc8;
+    color: #2a241c;
+    box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.6);
+    rotate: var(--tilt, 0deg);
+    transition: rotate 400ms var(--ease-out), translate 400ms var(--ease-out);
+  }
+  .a-print img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: sepia(0.15) contrast(1.04);
+  }
+  .a-print figcaption {
+    padding: 0.7rem 0.2rem 0.9rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  .a-print-1 { --tilt: -1.6deg; }
+  .a-print-2 { --tilt: 1.2deg; margin-top: 3rem; }
+  .a-print-3 { --tilt: 0.8deg; }
+  .a-print-4 { --tilt: -1deg; margin-top: 2rem; }
+  .a-print-5 { --tilt: -0.6deg; }
+  .a-print-6 { --tilt: 1.5deg; margin-top: 2.5rem; }
+  @media (hover: hover) {
+    .a-print:hover { rotate: 0deg; translate: 0 -0.4rem; }
+  }
+  @media (min-width: 900px) {
+    .a-ambience-grid { grid-template-columns: repeat(3, 1fr); }
+    .a-print-2, .a-print-5 { margin-top: 5rem; }
+    .a-print-4, .a-print-6 { margin-top: 0; }
+    .a-print-4 { margin-top: -3rem; }
+    .a-print-6 { margin-top: -3rem; }
+  }
+  .a-insta {
+    margin-top: 4rem;
+    text-align: center;
+    color: var(--ivory-dim);
+  }
+  .a-insta a { color: var(--brass-hi); }
+
+  /* ---------- Exit ---------- */
+  .a-exit {
+    place-self: end center;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    margin-bottom: clamp(5rem, 14vh, 9rem);
+    padding-inline: 1.5rem;
+    text-align: center;
+    color: var(--ivory-dim);
+  }
+  .a-exit-title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--ivory);
+    text-shadow: 0 2px 30px rgb(0 0 0 / 0.8);
+  }
+
+  .a-footer {
+    padding: 2rem 0 calc(2rem + 4rem);
+    background: var(--night);
+    border-top: 1px solid var(--line-soft);
+    color: var(--ivory-faint);
+    font-size: 0.8125rem;
+  }
+  .a-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+  .a-footer a { color: var(--ivory-dim); }
+  @media (max-width: 860px) {
+    .a-footer { padding-bottom: calc(2rem + 7.5rem); }
+  }
+</style>
