@@ -20,7 +20,7 @@ const pct = (r: { x: number; y: number; w: number; h: number }) =>
   <div class="exit-pin" data-exit-pin>
     <div class="portal-backdrop" aria-hidden="true"></div>
     <div class="exit-box" data-exit-box>
-      <img class="portal-img" src="/img/facade-1600.webp" srcset="/img/facade-1600.webp 1600w, /img/facade-3200.webp 3200w" sizes="(orientation: portrait) 255vw, max(100vw, 178svh)" width="3344" height="1882" alt="La fachada de Jarana desde la calle" loading="lazy" decoding="async" />
+      <img class="portal-img" src="/img/facade-1600.webp" srcset="/img/facade-1600.webp 1600w, /img/facade-2400.webp 2400w, /img/facade-3200.webp 3200w" sizes="(orientation: portrait) 255vw, max(100vw, 178svh)" width="3344" height="1882" alt="La fachada de Jarana desde la calle" loading="lazy" decoding="async" />
       <div class="portal-plate" style={pct(F.plate)} aria-hidden="true">
         <div class="portal-letters" style={`left:${((F.letters.x - F.plate.x) / F.plate.w) * 100}%;top:${((F.letters.y - F.plate.y) / F.plate.h) * 100}%;width:${(F.letters.w / F.plate.w) * 100}%;height:${(F.letters.h / F.plate.h) * 100}%`}>
           <JaranaSign decorative stretch id={`${id}-sign`} class="portal-sign exit-sign" />
