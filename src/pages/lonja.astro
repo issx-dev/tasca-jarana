@@ -1,7 +1,7 @@
 ---
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
-import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource-variable/familjen-grotesk';
 import '../styles/b.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DoorPortal from '../components/shared/DoorPortal.astro';
@@ -24,7 +24,7 @@ const copas = menu.sections.find((s) => s.id === 'copas') ?? menu.sections[menu.
 const year = new Date().getFullYear();
 ---
 
-<BaseLayout portal design="b" title="Tasca Jarana — El parte de la lonja · Berja" themeColor="#f3ede1">
+<BaseLayout portal design="b" title="Tasca Jarana — El parte de la lonja · Berja" themeColor="#0b0b0d">
   <a class="skip-link" href="#carta">Saltar a la carta</a>
   <TopBar />
 
@@ -34,17 +34,19 @@ const year = new Date().getFullYear();
 
   <main>
     <Casa />
+    <div class="zocalo" aria-hidden="true"></div>
 
     <InteriorShot target="shelf" label="La estantería de la barra" id="bodega">
       <Bodega slot="panel" section={copas} />
     </InteriorShot>
-    <section class="bodega-after" aria-label="Sobre la bodega">
+    <section class="bodega-after night" aria-label="Sobre la bodega">
       <p class="display">{copas.intro}</p>
     </section>
 
     <Parte menu={menu} />
     <Strip />
     <Slip />
+    <div class="zocalo" aria-hidden="true"></div>
     <Clasificados venue={venue} />
   </main>
 
@@ -55,9 +57,9 @@ const year = new Date().getFullYear();
     </div>
   </DoorExit>
 
-  <footer class="foot">
+  <footer class="foot marble">
     <div class="wrap foot-in">
-      <p class="foot-name display">Tasca Jarana</p>
+      <p class="foot-name display">Tasca <em>Jarana</em></p>
       <p>{site.street}, {site.postalCode} {site.city} ({site.region}) · <a href={site.phoneHref} class="tabular">{site.phone}</a></p>
       <p class="foot-small">Carta orientativa: platos y precios pueden cambiar según el mercado del día. Pregunta en barra por los alérgenos. © {year} Tasca Jarana.</p>
     </div>

@@ -159,9 +159,16 @@ const setupShot = (root: HTMLElement) => {
     const top = (vh() - H) / 2;
     const cx = left + (W * (rect.x + rect.w / 2)) / 100;
     const cy = top + (H * (rect.y + rect.h / 2)) / 100;
-    // Push until the detail fills ~55% of the screen (the photo stays legible),
-    // then the panel grows out of the detail's on-screen rectangle.
-    cam.s = Math.min(vw() / ((W * rect.w) / 100), vh() / ((H * rect.h) / 100)) * 0.62;
+    // Push towards the detail, but never past what the photograph can hold:
+    // the frame is never magnified beyond ~1.25 source pixels per device pixel.
+    // The rest of the move is a focus pull, then the panel grows out of the detail.
+    const fill = Math.min(vw() / ((W * rect.w) / 100), vh() / ((H * rect.h) / 100)) * 0.62;
+    const density = 1920 / W / Math.min(window.devicePixelRatio || 1, 2);
+    // …but always enough to keep the photo covering the screen once the detail is centred.
+    const rx = (W * (rect.x + rect.w / 2)) / 100;
+    const ry = (H * (rect.y + rect.h / 2)) / 100;
+    const cover = Math.max(vw() / 2 / Math.min(rx, W - rx), vh() / 2 / Math.min(ry, H - ry)) * 1.02;
+    cam.s = Math.max(cover, 1.15, Math.min(fill, density * 1.25 * 1.6));
     cam.dx = vw() / 2 - cx;
     cam.dy = vh() / 2 - cy;
     gsap.set(frame, { transformOrigin: `${rect.x + rect.w / 2}% ${rect.y + rect.h / 2}%` });
@@ -196,7 +203,7 @@ const setupShot = (root: HTMLElement) => {
       0.56,
     )
     .to(panel, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.34, ease: 'expo.inOut' }, 0.6)
-    .to(frame, { scale: () => cam.s * 1.6, duration: 0.34, ease: 'power2.in' }, 0.6)
+    .to(frame, { scale: () => cam.s * 1.08, filter: 'blur(14px) brightness(0.7)', duration: 0.34, ease: 'power2.in' }, 0.6)
     .set(frame, { autoAlpha: 0 }, 0.95);
 };
 

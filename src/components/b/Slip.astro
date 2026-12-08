@@ -2,19 +2,15 @@
 import { site } from '../../data/site';
 ---
 
-<section class="slip-sec wrap" id="reservar" aria-labelledby="slip-h">
-  <div class="rule-head">
-    <h2 id="slip-h" class="display slip-h">Guárdanos <em>un sitio</em></h2>
-  </div>
+<section class="slip-sec lime" id="reservar" aria-labelledby="slip-h">
+  <div class="wrap">
+  <div class="slip-head">
+    <h2 id="slip-h" class="display slip-h">Guárdanos <em>un sitio.</em></h2>
   <p class="slip-lead">Rellena la comanda y te abrimos WhatsApp con el mensaje escrito. Solo te queda darle a enviar.</p>
+  </div>
 
-  <form class="slip" data-reserve data-state="idle" novalidate>
+  <form class="plate slip" data-reserve data-state="idle" novalidate>
     <div class="slip-main">
-      <div class="slip-title">
-        <span class="display">Reserva de mesa</span>
-        <span class="slip-for">Tasca Jarana · {site.street}</span>
-      </div>
-
       <div class="slip-row">
         <label class="slip-label" for="people">Somos</label>
         <div class="stepper">
@@ -54,7 +50,7 @@ import { site } from '../../data/site';
 
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-      <button class="btn btn--tomato slip-send" type="submit">Enviar por WhatsApp</button>
+      <button class="btn btn--brass slip-send" type="submit">Enviar por WhatsApp</button>
       <p class="slip-feedback" data-reserve-feedback aria-live="polite"></p>
     </div>
 
@@ -67,6 +63,7 @@ import { site } from '../../data/site';
       </p>
     </aside>
   </form>
+  </div>
 </section>
 
 <script>

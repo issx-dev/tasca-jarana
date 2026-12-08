@@ -1,11 +1,10 @@
 ---
-/** A photograph treated as a printed figure: duotone / halftone, caption below. */
+/** A photograph hung on the wall: brass hairline frame, caption below. */
 type Name = 'cook' | 'tap' | 'feria' | 'team' | 'door-day' | 'dish-chanquetes' | 'dish-tosta' | 'dish-pulpo' | 'mesa';
 interface Props {
   name: Name;
   alt: string;
   caption?: string;
-  tone?: 'duo' | 'ink' | 'warm';
   ratio?: string;
   sizes?: string;
   eager?: boolean;
@@ -22,11 +21,11 @@ const dims: Record<Name, { w: number; h: number; sw: number; sh: number }> = {
   'dish-pulpo': { w: 633, h: 1028, sw: 296, sh: 480 },
   mesa: { w: 840, h: 1028, sw: 392, sh: 480 },
 };
-const { name, alt, caption, tone = 'duo', ratio = '4 / 5', sizes = '(min-width: 900px) 30vw, 80vw', eager = false, class: cls = '' } = Astro.props;
+const { name, alt, caption, ratio = '4 / 5', sizes = '(min-width: 900px) 30vw, 80vw', eager = false, class: cls = '' } = Astro.props;
 const d = dims[name];
 ---
 
-<figure class={`print print--${tone} ${cls}`} style={`--r:${ratio}`}>
+<figure class={`print ${cls}`} style={`--r:${ratio}`}>
   <div class="print-img">
     <img
       src={`/img/${name}.webp`}

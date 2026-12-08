@@ -1,16 +1,16 @@
 ---
 import Print from './Print.astro';
 const shots = [
-  { name: 'tap', alt: 'Caña tirándose en el grifo de la barra', caption: 'La caña, a dos dedos de espuma.', tone: 'ink' },
-  { name: 'mesa', alt: 'Mesa llena de cañas, vino y raciones a mitad de la noche', caption: 'Cañas, vino y raciones a mitad de la noche.', tone: 'warm' },
-  { name: 'door-day', alt: 'La puerta de Jarana abierta con gente dentro', caption: 'Puerta abierta y gente dentro.', tone: 'warm' },
-  { name: 'feria', alt: 'El equipo de Jarana en la feria de Berja', caption: 'El equipo en la feria de Berja.', tone: 'warm' },
+  { name: 'tap', alt: 'Caña tirándose en el grifo de la barra', caption: 'La caña, a dos dedos de espuma.' },
+  { name: 'mesa', alt: 'Mesa llena de cañas, vino y raciones a mitad de la noche', caption: 'Cañas, vino y raciones a mitad de la noche.' },
+  { name: 'door-day', alt: 'La puerta de Jarana abierta con gente dentro', caption: 'Puerta abierta y gente dentro.' },
+  { name: 'feria', alt: 'El equipo de Jarana en la feria de Berja', caption: 'El equipo en la feria de Berja.' },
 ] as const;
 ---
 
-<section class="strip" aria-labelledby="strip-h">
+<section class="strip lime" aria-labelledby="strip-h">
   <div class="wrap strip-head">
-    <h2 id="strip-h" class="display strip-h">Así se come <em>aquí</em></h2>
+    <h2 id="strip-h" class="display strip-h">Así se come <em>aquí.</em></h2>
     <div class="strip-ctl">
       <button type="button" class="arrow" data-strip-prev aria-label="Fotos anteriores">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -24,7 +24,7 @@ const shots = [
     <ul>
       {shots.map((s, i) => (
         <li class={`slide slide--${i}`}>
-          <Print name={s.name} tone={s.tone} alt={s.alt} caption={s.caption} ratio="4 / 5" sizes="300px" />
+          <Print name={s.name} alt={s.alt} caption={s.caption} ratio="4 / 5" sizes="300px" />
         </li>
       ))}
     </ul>

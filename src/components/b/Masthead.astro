@@ -1,25 +1,17 @@
----
-import { site } from '../../data/site';
----
-
-<div class="mast">
-  <div class="mast-dateline" data-arrive>
-    <span class="mast-paper">El parte de la lonja</span>
-    <time class="mast-date tabular" data-today datetime="">&nbsp;</time>
-    <p class="mast-status" data-open-status data-open="false">
-      <span class="mast-dot" aria-hidden="true"></span>
-      <span data-open-label>Mirando el reloj</span>
-      <span data-open-detail class="mast-status-detail tabular"></span>
+<div class="arrive">
+  <div class="plate arrive-plate" data-arrive>
+    <p class="arrive-status" data-open-status data-open="false">
+      <time class="tabular" data-today datetime="">&nbsp;</time>
+      <span class="arrive-sep" aria-hidden="true"></span>
+      <span class="arrive-open" data-open-label>Mirando el reloj</span>
+      <span class="arrive-detail tabular" data-open-detail></span>
     </p>
-  </div>
-  <h1 class="mast-title" data-arrive>Jarana</h1>
-  <div class="mast-foot" data-arrive>
-    <p class="mast-tag">
-      Tasca &amp; copas con el producto de la lonja almeriense, la caña bien tirada y la sobremesa sin prisa.
-      <span class="mast-place">Berja · {site.street}</span>
+    <h1 class="display arrive-h" data-arrive>Hoy toca <em>Jarana</em>.</h1>
+    <p class="arrive-copy" data-arrive>
+      Tasca y copas en la calle Faura de Berja. Producto de la lonja almeriense, la caña bien tirada y la sobremesa sin prisa.
     </p>
-    <div class="mast-cta">
-      <a class="btn btn--ink" href="#reservar">Reservar mesa</a>
+    <div class="arrive-cta" data-arrive>
+      <a class="btn btn--brass" href="#reservar">Reservar mesa</a>
       <a class="btn btn--line" href="#carta">Ver la carta</a>
     </div>
   </div>
@@ -29,7 +21,7 @@ import { site } from '../../data/site';
   const el = document.querySelector<HTMLTimeElement>('[data-today]');
   if (el) {
     const now = new Date();
-    const fmt = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const fmt = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long' });
     el.textContent = fmt.format(now).replace(/^./, (c) => c.toUpperCase());
     el.dateTime = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(now);
   }
