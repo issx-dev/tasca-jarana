@@ -1,0 +1,77 @@
+---
+/**
+ * Floating pill to jump between the three proposals while presenting them.
+ * Not part of the final product: delete it from the chosen design.
+ */
+interface Props {
+  current: 'a' | 'b' | 'c';
+}
+const { current } = Astro.props;
+const designs = [
+  { id: 'a', href: '/', name: 'Umbral' },
+  { id: 'b', href: '/lonja', name: 'Lonja' },
+  { id: 'c', href: '/verbena', name: 'Verbena' },
+];
+---
+
+<nav class="switcher" aria-label="Propuestas de diseño">
+  <a class="switcher-all" href="/disenos">Propuestas</a>
+  {designs.map((d) => (
+    <a href={d.href} aria-current={d.id === current ? 'page' : undefined}>{d.name}</a>
+  ))}
+</nav>
+
+<style>
+  .switcher {
+    position: fixed;
+    left: 50%;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 900;
+    translate: -50% 0;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgb(12 11 10 / 0.72);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    font: 500 12px/1 system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  .switcher a {
+    display: grid;
+    place-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: rgb(255 255 255 / 0.72);
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .switcher a:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .switcher a[aria-current='page'] {
+    color: #111;
+    background: #f3e9d2;
+  }
+
+  .switcher-all {
+    color: rgb(255 255 255 / 0.5) !important;
+  }
+
+  @media (max-width: 520px) {
+    .switcher {
+      left: auto;
+      right: 0.75rem;
+      translate: none;
+      bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 64px);
+    }
+    .switcher-all { display: none !important; }
+  }
+</style>

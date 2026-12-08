@@ -1,76 +1,105 @@
 ---
-import '../styles/global.css';
+import '../styles/base.css';
+import { site, hours } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  themeColor?: string;
+  /** Extra class on <html> so each design can scope its tokens. */
+  design?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = 'Tasca Jarana — Berja | Gastronomía y Copas',
-  description = 'Restaurante y tasca de alta gama en el corazón de Berja. Producto fresco de mercado, vinos seleccionados y sobremesa cuidada.',
-  image = '/assets/og-image.png',
+  title = 'Tasca Jarana — Tasca & copas en Berja',
+  description = 'Tasca de Berja con producto de la lonja almeriense, raciones para el centro de la mesa, la caña bien tirada y sobremesa sin prisa. Calle Faura 16.',
+  image = '/img/og-facade.jpg',
+  themeColor = '#0b0a09',
+  design = 'a',
+  noindex = false,
 } = Astro.props;
 
-// WhatsApp and social scrapers require absolute http(s) URLs.
-// Priority: 1. Astro.site (if set in astro.config), 2. Astro.url.origin
 const siteUrl = Astro.site ? Astro.site.origin : Astro.url.origin;
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+const imageURL = new URL(image, siteUrl).href;
 
-// Ensure absolute URL for image
-const imagePath = image.startsWith('/') ? image : `/${image}`;
-const imageURL = new URL(imagePath, siteUrl).href;
+const dayCodes = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BarOrPub',
+  name: site.name,
+  description,
+  image: imageURL,
+  url: siteUrl,
+  telephone: site.phone.replace(/\s/g, ''),
+  servesCuisine: ['Tapas', 'Pescado y marisco', 'Andaluza'],
+  priceRange: '€€',
+  acceptsReservations: 'True',
+  hasMenu: new URL('/carta', siteUrl).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    postalCode: site.postalCode,
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: 'ES',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  sameAs: [site.instagramHref],
+  openingHoursSpecification: Object.entries(hours).flatMap(([d, slots]) =>
+    slots.map((s) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: dayCodes[Number(d)],
+      opens: s.open,
+      closes: s.close,
+    })),
+  ),
+};
 ---
 
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="es" class={`no-js design-${design}`}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#141310" />
+    <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={themeColor} />
+    <meta name="color-scheme" content="dark light" />
 
-    <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Tasca Jarana" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
-    <meta property="og:image:url" content={imageURL} />
-    <meta property="og:image:secure_url" content={imageURL} />
-    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tasca Jarana en Berja" />
-
-    <!-- Twitter Card -->
+    <meta property="og:image:alt" content="La fachada de Tasca Jarana de noche, con el rótulo encendido" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
 
-    <link rel="icon" type="image/png" href="/assets/logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fira+Sans:wght@300;400;500;600;700&family=Karla:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="preload"
-      as="image"
-      type="image/png"
-      href="/assets/real-opened-door.png"
-      fetchpriority="high"
-    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/img/facade-1600.webp" imagesrcset="/img/facade-1600.webp 1600w, /img/facade-3200.webp 3200w" imagesizes="(orientation: portrait) 220vw, max(100vw, 178svh)" fetchpriority="high" />
 
-    <title>{title}</title>
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced-motion');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
   </head>
   <body>
     <slot />
   </body>
 </html>
-
