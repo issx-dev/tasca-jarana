@@ -1,0 +1,69 @@
+---
+/**
+ * DoorExit — the last scene. The door sequence plays backwards: you walk back
+ * out to Calle Faura, the doors close behind you and the sign follows the real
+ * opening hours — lit when Jarana is open, flickering off when it is closed.
+ */
+interface Props {
+  id?: string;
+  class?: string;
+}
+const { id = 'salida', class: className = '' } = Astro.props;
+---
+
+<section class={`exit ${className}`} id={id} data-exit aria-label="Salida">
+  <div class="exit-pin" data-exit-pin>
+    <canvas class="exit-canvas" data-exit-canvas aria-hidden="true"></canvas>
+    <div class="exit-shade" data-exit-shade aria-hidden="true"></div>
+    <div class="portal-vignette" aria-hidden="true"></div>
+    <div class="exit-message">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .exit {
+    position: relative;
+    background: #0b0a09;
+    color: #f6efe2;
+  }
+  .exit-pin {
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .exit-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .exit-shade {
+    position: absolute;
+    inset: 0;
+    background: rgb(4 4 6 / 0.6);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .exit-message {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    pointer-events: none;
+  }
+  .exit-message > * {
+    pointer-events: auto;
+  }
+  html.reduced-motion .exit-pin {
+    height: auto;
+    min-height: 100svh;
+  }
+</style>
+
+<script>
+  import { initExits } from '../../scripts/camera';
+  initExits();
+</script>

@@ -1,0 +1,174 @@
+---
+import JaranaSign from '../shared/JaranaSign.astro';
+import { site } from '../../data/site';
+interface Props {
+  /** Hide until the portal has been crossed (home). */
+  afterPortal?: boolean;
+  home?: string;
+}
+const { afterPortal = false, home = '/' } = Astro.props;
+---
+
+<header class:list={['a-header', { 'is-deferred': afterPortal }]} data-a-header>
+  <a class="a-brand" href={`${home}#top`} aria-label="Tasca Jarana, inicio">
+    <JaranaSign decorative id="hdr" class="a-brand-sign" />
+  </a>
+  <nav class="a-nav" aria-label="Principal">
+    <a href={`${home}#casa`}>La casa</a>
+    <a href={`${home}#carta`}>Carta</a>
+    <a href={`${home}#ambiente`}>Ambiente</a>
+    <a href={`${home}#visitanos`}>Visítanos</a>
+  </nav>
+  <a class="btn a-header-cta" href={`${home}#reservar`}>Reservar</a>
+</header>
+
+<nav class:list={['a-dock', { 'is-deferred': afterPortal }]} aria-label="Acciones rápidas" data-a-dock>
+  <a href={site.phoneHref}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h2.6l1.6 4.2-2 1.4a11 11 0 0 0 6.6 6.6l1.4-2 4.2 1.6v2.6A2.6 2.6 0 0 1 18.4 21 15.4 15.4 0 0 1 3 5.6 2.6 2.6 0 0 1 6.6 3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    Llamar
+  </a>
+  <a href={`${home}#carta`}>Carta</a>
+  <a class="a-dock-cta" href={`${home}#reservar`}>Reservar mesa</a>
+</nav>
+
+<style>
+  .a-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 3rem);
+    height: 4.5rem;
+    padding: 0 var(--pad);
+    background: linear-gradient(rgb(11 10 9 / 0.92), rgb(11 10 9 / 0.78));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-soft);
+    transition: translate 420ms var(--ease-out), opacity 420ms var(--ease-out);
+  }
+
+  :global(html.js) .a-header.is-deferred:not(.is-shown) {
+    translate: 0 -100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .a-brand {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    color: var(--ivory);
+    transition: color 200ms var(--ease-out);
+  }
+
+  :global(.a-brand-sign) {
+    width: 8.5rem;
+    height: auto;
+    filter: drop-shadow(0 0 6px rgb(255 214 160 / 0.35));
+  }
+
+  .a-nav {
+    display: flex;
+    gap: clamp(1rem, 2.4vw, 2.5rem);
+    margin-inline-start: auto;
+  }
+
+  .a-nav a {
+    position: relative;
+    padding-block: 0.75rem;
+    color: var(--ivory-dim);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 200ms var(--ease-out);
+  }
+
+  .a-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.4rem;
+    height: 1px;
+    background: var(--brass);
+    scale: 0 1;
+    transition: scale 260ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .a-nav a:hover { color: var(--ivory); }
+    .a-nav a:hover::after { scale: 1 1; }
+  }
+
+  .a-header-cta {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: 0.6875rem;
+  }
+
+  .a-dock {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .a-nav, .a-header-cta { display: none; }
+    .a-header { justify-content: center; height: 3.75rem; }
+    :global(.a-brand-sign) { width: 7.25rem; }
+
+    .a-dock {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      gap: 1px;
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--line);
+      border-top: 1px solid var(--line);
+      transition: translate 420ms var(--ease-out);
+    }
+    :global(html.js) .a-dock.is-deferred:not(.is-shown) { translate: 0 110%; }
+
+    .a-dock a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 3.5rem;
+      padding: 0 1.1rem;
+      background: var(--night);
+      color: var(--ivory);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .a-dock a:active { background: var(--coal-2); }
+    .a-dock svg { width: 1.05rem; height: 1.05rem; }
+    .a-dock .a-dock-cta { background: var(--brass); color: var(--night); font-weight: 600; }
+  }
+</style>
+
+<script>
+  // Reveal chrome once the visitor is inside (portal crossed) or immediately on pages without one.
+  const header = document.querySelector<HTMLElement>('[data-a-header]');
+  const dock = document.querySelector<HTMLElement>('[data-a-dock]');
+  const portal = document.querySelector<HTMLElement>('[data-portal]');
+  const exit = document.querySelector<HTMLElement>('[data-exit]');
+  const show = (v: boolean) => [header, dock].forEach((el) => el?.classList.toggle('is-shown', v));
+  if (!portal) show(true);
+  else {
+    const check = () => {
+      const inside = portal.hasAttribute('data-inside') || window.scrollY > portal.offsetHeight - window.innerHeight * 0.5;
+      const exitTop = exit?.getBoundingClientRect().top ?? Infinity;
+      show(inside && exitTop > window.innerHeight * 0.4);
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    new MutationObserver(check).observe(portal, { attributes: true, attributeFilter: ['data-inside'] });
+    check();
+  }
+</script>

@@ -1,0 +1,130 @@
+/* Design A — "Umbral": Art Deco nocturne, black, ivory, brass, amber light. */
+html.design-a {
+  --night: #0b0a09;
+  --coal: #141210;
+  --coal-2: #1c1916;
+  --slate: #1d201e;
+  --ivory: #f3e9d2;
+  --ivory-dim: rgb(243 233 210 / 0.72);
+  --ivory-faint: rgb(243 233 210 / 0.5);
+  --brass: #c9a25a;
+  --brass-hi: #e6c98a;
+  --amber: #ffcf8a;
+  --line: rgb(201 162 90 / 0.28);
+  --line-soft: rgb(243 233 210 / 0.12);
+  --focus: var(--brass-hi);
+  --deco: 'Poiret One', 'Jost Variable', sans-serif;
+  --text: 'Jost Variable', system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --max: 82rem;
+
+  background: var(--night);
+  color: var(--ivory);
+  font-family: var(--text);
+  font-size: 100%;
+  font-weight: 380;
+  line-height: 1.6;
+  color-scheme: dark;
+  scrollbar-color: var(--brass) var(--night);
+}
+
+html.design-a ::selection { background: var(--brass); color: var(--night); }
+html.design-a body { background: var(--night); }
+
+.design-a .wrap {
+  width: min(100% - var(--pad) * 2, var(--max));
+  margin-inline: auto;
+}
+
+.design-a .deco {
+  font-family: var(--deco);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+}
+
+.design-a .caps {
+  font-family: var(--text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+.design-a .btn {
+  --bg: var(--brass);
+  --fg: var(--night);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 560;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(0.9rem 0, calc(100% - 0.9rem) 0, 100% 50%, calc(100% - 0.9rem) 100%, 0.9rem 100%, 0 50%);
+  transition: background-color 200ms var(--ease-out), scale 160ms var(--ease-out);
+}
+.design-a .btn:active { scale: 0.97; }
+.design-a .btn-ghost {
+  --bg: transparent;
+  --fg: var(--ivory);
+  clip-path: none;
+  padding: 0 0.25rem;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--line);
+}
+@media (hover: hover) {
+  .design-a .btn:hover { --bg: var(--brass-hi); }
+  .design-a .btn-ghost:hover { --bg: transparent; border-color: var(--brass-hi); color: var(--brass-hi); }
+}
+.design-a .btn svg { width: 0.9rem; height: 0.9rem; }
+
+.design-a .price { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Status dot */
+.design-a [data-open-status] .dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ivory-faint);
+  box-shadow: 0 0 0 0 transparent;
+}
+.design-a [data-open-status][data-open='true'] .dot {
+  background: #9fd88b;
+  box-shadow: 0 0 0.6rem rgb(159 216 139 / 0.7);
+}
+
+/* Reservation chips (markup injected by scripts/reserve.ts) */
+.design-a .reserve-chip { position: relative; display: inline-grid; }
+.design-a .reserve-chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.design-a .reserve-chip span {
+  display: grid;
+  place-items: center;
+  min-width: 3.5rem;
+  min-height: 3rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  color: var(--ivory-dim);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.design-a .reserve-chip small { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.design-a .reserve-chip b { font-family: var(--deco); font-size: 1.5rem; font-weight: 400; }
+.design-a .reserve-chip input:checked + span { background: var(--brass); border-color: var(--brass); color: var(--night); }
+.design-a .reserve-chip input:focus-visible + span { outline: 2px solid var(--brass-hi); outline-offset: 2px; }
+@media (hover: hover) {
+  .design-a .reserve-chip:hover span { border-color: var(--brass); color: var(--ivory); }
+}
+.design-a .reserve-empty { color: var(--ivory-dim); font-size: 0.9375rem; }

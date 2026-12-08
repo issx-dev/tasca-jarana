@@ -1,0 +1,73 @@
+---
+import type { Menu } from '../../api';
+import Sunburst from './Sunburst.astro';
+interface Props { menu: Menu }
+const { menu } = Astro.props;
+---
+
+<section class="ronda" id="ronda" aria-labelledby="ronda-title" data-round>
+  <Sunburst class="ronda-sun" />
+  <div class="wrap ronda-wrap">
+    <header class="ronda-head">
+      <h2 id="ronda-title" class="mega">La<br />ronda</h2>
+      <div class="ronda-lede">
+        <p>Toca el <b class="plus-ref" aria-hidden="true">+</b> en lo que os apetezca y armáis la ronda antes de sentaros. Se la llevamos apuntada a la reserva.</p>
+        {menu.provisional && <p class="notice">Carta orientativa, pregunta en barra por el día.</p>}
+      </div>
+    </header>
+
+    <div class="ronda-body">
+      <div class="tray" data-tray data-empty="true" role="region" aria-label="Tu ronda">
+        <div class="tray-info">
+          <p class="tray-title">Tu ronda</p>
+          <p class="tray-sum tabular"><span data-tray-count>0</span> <span data-tray-unit>cosas</span> <i aria-hidden="true">·</i> <span data-tray-total>0,00 €</span></p>
+          <p class="tray-list" data-tray-list>Vacía. Toca un + y la armamos.</p>
+          <p class="tray-sm" data-tray-sm hidden>Lo que va a S/M no entra en la cuenta.</p>
+        </div>
+        <button type="button" class="tray-clear" data-tray-clear hidden>Vaciar</button>
+        <a class="btn btn-hot tray-cta" href="#reservar" data-tray-cta>Reservar con esta ronda</a>
+      </div>
+
+    <div class="carta">
+      {menu.sections.map((section) => (
+        <div class="carta-sec" aria-labelledby={`sec-${section.id}`}>
+          <header class="carta-sec-head">
+            <h3 id={`sec-${section.id}`} class="carta-sec-title">{section.name}</h3>
+            <p>{section.intro}</p>
+          </header>
+          <ul class="dishes">
+            {section.items.filter((i) => i.available).map((item) => (
+              <li
+                class="dish"
+                data-dish
+                data-id={item.id}
+                data-name={item.name}
+                data-price={item.price ?? ''}
+              >
+                <div class="dish-text">
+                  <h4 class="dish-name">{item.name}</h4>
+                  <p class="dish-desc">{item.description}</p>
+                </div>
+                <p class="dish-price tabular">
+                  <span>{item.priceLabel}</span>
+                  {item.note && <small>{item.note}</small>}
+                </p>
+                <div class="dish-ctl">
+                  <button type="button" class="dish-minus" data-minus aria-label={`Quitar ${item.name} de tu ronda`} hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+                  </button>
+                  <output class="dish-qty tabular" data-qty hidden>0</output>
+                  <button type="button" class="dish-add" data-add aria-pressed="false" aria-label={`Añadir ${item.name} a tu ronda`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-tray-live></p>
+  </div>
+</section>

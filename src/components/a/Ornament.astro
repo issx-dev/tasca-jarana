@@ -1,0 +1,41 @@
+---
+/** Deco sunburst rhombus taken from the sign, as a line ornament. */
+interface Props {
+  class?: string;
+  variant?: 'rule' | 'mark';
+}
+const { class: className = '', variant = 'rule' } = Astro.props;
+const uid = `orn-${Math.random().toString(36).slice(2, 8)}`;
+// Rhombus 0..112 × 0..40, rays fan out from the right inner tip.
+const tip = { x: 104, y: 20 };
+const rays = Array.from({ length: 9 }, (_, i) => {
+  const a = ((-60 + (i * 120) / 8) * Math.PI) / 180;
+  return { x: tip.x - Math.cos(a) * 140, y: tip.y + Math.sin(a) * 140 };
+});
+const isRule = variant === 'rule';
+---
+
+<svg
+  class={`orn ${isRule ? 'orn-rule' : 'orn-mark'} ${className}`}
+  viewBox={isRule ? '0 0 480 40' : '0 0 112 40'}
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1"
+>
+  {isRule && <line x1="0" y1="20" x2="176" y2="20" />}
+  {isRule && <line x1="304" y1="20" x2="480" y2="20" />}
+  <g transform={isRule ? 'translate(184 0)' : undefined}>
+    <clipPath id={uid}><path d="M6 20 L56 3 L106 20 L56 37 Z" /></clipPath>
+    <path d="M1 20 L56 1 L111 20 L56 39 Z" />
+    <g clip-path={`url(#${uid})`} stroke-width="0.9">
+      {rays.map((r) => <line x1={tip.x} y1={tip.y} x2={r.x} y2={r.y} />)}
+    </g>
+  </g>
+</svg>
+
+<style>
+  .orn { display: block; color: var(--brass, #c9a25a); overflow: visible; }
+  .orn-rule { width: min(100%, 30rem); height: auto; margin-inline: auto; }
+  .orn-mark { width: 3.5rem; height: auto; }
+</style>

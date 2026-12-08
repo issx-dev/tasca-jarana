@@ -1,0 +1,199 @@
+---
+import Ornament from './Ornament.astro';
+import { site } from '../../data/site';
+---
+
+<section class="a-reserve" id="reservar" aria-labelledby="reservar-title">
+  <div class="wrap a-reserve-grid">
+    <div class="a-reserve-copy">
+      <Ornament variant="mark" />
+      <h2 class="deco" id="reservar-title">Guárdanos una mesa</h2>
+      <p>
+        Elige día y hora y te dejamos el mensaje escrito. Lo envías por WhatsApp y te contesta alguien del equipo, en persona.
+      </p>
+      <p class="a-reserve-alt">
+        ¿Más de doce o algo especial? <a href={site.phoneHref}>Llama al {site.phone}</a>
+      </p>
+    </div>
+
+    <form class="a-ticket" data-reserve novalidate>
+      <fieldset class="a-field">
+        <legend class="caps">¿Cuántos sois?</legend>
+        <div class="a-stepper">
+          <button type="button" data-step="-1" aria-label="Uno menos">−</button>
+          <input type="number" name="people" value="2" min="1" max="12" inputmode="numeric" aria-label="Personas" />
+          <button type="button" data-step="1" aria-label="Uno más">+</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="a-field">
+        <legend class="caps">¿Qué día?</legend>
+        <div class="a-chips" data-reserve-days>
+          <p class="reserve-empty">Cargando días…</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="a-field">
+        <legend class="caps">¿A qué hora?</legend>
+        <div class="a-chips a-chips-times" data-reserve-times></div>
+      </fieldset>
+
+      <div class="a-field a-field-row">
+        <label>
+          <span class="caps">Tu nombre</span>
+          <input type="text" name="name" autocomplete="given-name" placeholder="Para apuntarte" />
+        </label>
+        <label>
+          <span class="caps">Algo que debamos saber</span>
+          <input type="text" name="note" placeholder="Trona, alergias, cumpleaños…" />
+        </label>
+        <label class="sr-only" aria-hidden="true">
+          Web <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="a-ticket-preview">
+        <span class="caps">Tu mensaje</span>
+        <output data-reserve-preview aria-live="off"></output>
+      </div>
+
+      <div class="a-ticket-actions">
+        <button class="btn" type="submit">Enviar por WhatsApp</button>
+        <a class="btn btn-ghost" data-reserve-whatsapp href={site.whatsappHref} target="_blank" rel="noopener noreferrer">o escríbenos tú</a>
+      </div>
+      <p class="a-ticket-feedback" data-reserve-feedback aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/reserve';
+  document.querySelectorAll<HTMLButtonElement>('.a-stepper [data-step]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const input = b.parentElement!.querySelector<HTMLInputElement>('input')!;
+      input.value = String(Math.min(12, Math.max(1, Number(input.value || 2) + Number(b.dataset.step))));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+</script>
+
+<style>
+  .a-reserve {
+    padding-block: clamp(6rem, 12vw, 10rem);
+    background:
+      radial-gradient(50rem 30rem at 10% 20%, rgb(201 162 90 / 0.1), transparent 70%),
+      var(--coal);
+  }
+  .a-reserve-grid {
+    display: grid;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .a-reserve-grid { grid-template-columns: 0.8fr 1.2fr; }
+    .a-reserve-copy { position: sticky; top: 8rem; }
+  }
+  .a-reserve-copy {
+    display: grid;
+    gap: 1.5rem;
+    color: var(--ivory-dim);
+    max-width: 30rem;
+  }
+  .a-reserve-copy h2 {
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    color: var(--ivory);
+  }
+  .a-reserve-alt a { color: var(--brass-hi); }
+
+  .a-ticket {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--night);
+    border: 1px solid var(--line);
+    outline: 1px solid var(--line-soft);
+    outline-offset: 0.5rem;
+  }
+  .a-field {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .a-field legend, .a-field label > .caps { color: var(--brass); margin-bottom: 0.9rem; padding: 0; }
+  .a-field label > .caps { display: block; margin-bottom: 0.6rem; }
+  .a-field-row {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+  }
+  .a-field input[type='text'] {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 0.1rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ivory);
+    font-size: 1.0625rem;
+    transition: border-color 200ms var(--ease-out);
+  }
+  .a-field input[type='text']::placeholder { color: rgb(243 233 210 / 0.35); }
+  .a-field input[type='text']:focus { outline: none; border-color: var(--brass-hi); }
+
+  .a-stepper {
+    display: inline-grid;
+    grid-template-columns: 3rem 4rem 3rem;
+    align-items: center;
+    width: fit-content;
+    border: 1px solid var(--line);
+  }
+  .a-stepper button {
+    height: 3rem;
+    color: var(--ivory);
+    font-size: 1.25rem;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .a-stepper button:active { background: var(--coal-2); }
+  .a-stepper input {
+    height: 3rem;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-inline: 1px solid var(--line);
+    color: var(--ivory);
+    font-family: var(--deco);
+    font-size: 1.75rem;
+    text-align: center;
+    -moz-appearance: textfield;
+  }
+  .a-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+  .a-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .a-ticket-preview {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.1rem 1.25rem;
+    background: rgb(243 233 210 / 0.04);
+    border-inline-start: 0;
+    border: 1px dashed var(--line);
+  }
+  .a-ticket-preview .caps { color: var(--ivory-faint); }
+  .a-ticket-preview output { color: var(--ivory); font-size: 0.9375rem; line-height: 1.5; }
+
+  .a-ticket-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+  .a-ticket-feedback { min-height: 1.5em; color: var(--brass-hi); font-size: 0.9375rem; }
+  :global(form[data-state='sending']) .btn[type='submit'] { opacity: 0.6; pointer-events: none; }
+</style>

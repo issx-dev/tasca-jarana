@@ -1,0 +1,43 @@
+---
+/** A photograph hung on the wall: brass hairline frame, caption below. */
+type Name = 'cook' | 'tap' | 'feria' | 'team' | 'door-day' | 'dish-chanquetes' | 'dish-tosta' | 'dish-pulpo' | 'mesa';
+interface Props {
+  name: Name;
+  alt: string;
+  caption?: string;
+  ratio?: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const dims: Record<Name, { w: number; h: number; sw: number; sh: number }> = {
+  cook: { w: 644, h: 844, sw: 366, sh: 480 },
+  tap: { w: 632, h: 846, sw: 359, sh: 480 },
+  feria: { w: 638, h: 846, sw: 362, sh: 480 },
+  team: { w: 1410, h: 1906, sw: 355, sh: 480 },
+  'door-day': { w: 856, h: 1116, sw: 368, sh: 480 },
+  'dish-chanquetes': { w: 840, h: 1028, sw: 392, sh: 480 },
+  'dish-tosta': { w: 840, h: 1028, sw: 392, sh: 480 },
+  'dish-pulpo': { w: 633, h: 1028, sw: 296, sh: 480 },
+  mesa: { w: 840, h: 1028, sw: 392, sh: 480 },
+};
+const { name, alt, caption, ratio = '4 / 5', sizes = '(min-width: 900px) 30vw, 80vw', eager = false, class: cls = '' } = Astro.props;
+const d = dims[name];
+---
+
+<figure class={`print ${cls}`} style={`--r:${ratio}`}>
+  <div class="print-img">
+    <img
+      src={`/img/${name}.webp`}
+      srcset={`/img/${name}-sm.webp ${d.sw}w, /img/${name}.webp ${d.w}w`}
+      sizes={sizes}
+      width={d.w}
+      height={d.h}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      draggable="false"
+    />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

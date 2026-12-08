@@ -1,0 +1,157 @@
+---
+import '@fontsource-variable/jost';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JaranaSign from '../components/shared/JaranaSign.astro';
+
+const designs = [
+  {
+    href: '/',
+    name: 'Umbral',
+    tag: 'Art Déco nocturno',
+    img: '/img/disenos/a.webp',
+    text: 'Negro, marfil y latón, la tipografía del rótulo y luz ámbar. La cámara entra por la puerta, se acerca a la pizarra para abrir la carta y a la tele para el ambiente. Al salir, las puertas se cierran y el rótulo sigue el horario real.',
+    palette: ['#0b0a09', '#1d201e', '#f3e9d2', '#c9a25a', '#e6c98a'],
+  },
+  {
+    href: '/lonja',
+    name: 'Lonja',
+    tag: 'Editorial de mercado',
+    img: '/img/disenos/b.webp',
+    text: 'Entras de noche y, al cruzar la puerta, la luz se convierte en papel: el parte de la lonja. Columnas de periódico, Fraunces, puntos guía hasta el precio y la bodega abierta desde la estantería.',
+    palette: ['#f3ede1', '#1a1714', '#1f3a4a', '#b8432f'],
+  },
+  {
+    href: '/verbena',
+    name: 'Verbena',
+    tag: 'Cartel de noche',
+    img: '/img/disenos/c.webp',
+    text: 'La energía de una ronda un viernes: tipografía condensada enorme, abanico Déco como sistema gráfico y una cinta que va al ritmo del scroll. La carta funciona como «tu ronda»: eliges y la mesa se pide con lo que os apetece.',
+    palette: ['#0c0b0a', '#123a2c', '#f2b45a', '#f6ead2', '#ff6a3d'],
+  },
+];
+---
+
+<BaseLayout design="hub" title="Tres propuestas — Tasca Jarana" noindex>
+  <main class="hub">
+    <header class="hub-head">
+      <JaranaSign decorative id="hub" class="hub-sign" />
+      <h1>Tres propuestas para Tasca Jarana</h1>
+      <p>
+        Las tres comparten la firma: <strong>la cámara entra por la puerta real del local</strong> y la visita continúa dentro. Comparten también los datos, el horario en vivo, la reserva por WhatsApp y la base para conectar la API de reservas, la carta QR y las comandas.
+      </p>
+    </header>
+
+    <ol class="hub-list" role="list">
+      {designs.map((d) => (
+        <li class="hub-item">
+          <a class="hub-shot" href={d.href}>
+            <img src={d.img} alt={`Vista de la propuesta ${d.name}`} width="1440" height="900" loading="lazy" decoding="async" />
+          </a>
+          <div class="hub-copy">
+            <p class="hub-tag">{d.tag}</p>
+            <h2><a href={d.href}>{d.name}</a></h2>
+            <p>{d.text}</p>
+            <ul class="hub-palette" role="list" aria-label="Paleta">
+              {d.palette.map((c) => <li style={`--c:${c}`}><span class="sr-only">{c}</span></li>)}
+            </ul>
+            <a class="hub-cta" href={d.href}>Entrar en {d.name} →</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <footer class="hub-foot">
+      <p>Documentación: auditoría, arquitectura de API y panel, contrato OpenAPI y prompts de imágenes en <code>/docs</code> del repositorio.</p>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(html.design-hub) {
+    background: #0b0a09;
+    color: #f3e9d2;
+    font-family: 'Jost Variable', system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  .hub {
+    width: min(100% - 2.5rem, 76rem);
+    margin-inline: auto;
+    padding-block: 4rem 8rem;
+  }
+  .hub-head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+  :global(.hub-sign) {
+    width: 13rem;
+    color: #f3e9d2;
+    filter: drop-shadow(0 0 8px rgb(255 214 160 / 0.4));
+  }
+  .hub-head h1 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hub-head p { color: rgb(243 233 210 / 0.72); font-size: 1.0625rem; line-height: 1.6; }
+  .hub-head strong { color: #e6c98a; font-weight: 500; }
+  .hub-list {
+    display: grid;
+    gap: 5rem;
+    margin: 5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hub-item {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hub-item { grid-template-columns: 1.4fr 1fr; gap: 3.5rem; }
+  }
+  .hub-shot {
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 2rem 4rem -1.5rem rgb(0 0 0 / 0.8), 0 0 0 1px rgb(243 233 210 / 0.08);
+  }
+  .hub-shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: scale 600ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: hover) {
+    .hub-shot:hover img { scale: 1.03; }
+  }
+  .hub-copy { display: grid; gap: 1rem; justify-items: start; }
+  .hub-tag {
+    color: #c9a25a;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .hub-copy h2 { font-size: 2.5rem; font-weight: 400; line-height: 1; }
+  .hub-copy h2 a { text-decoration: none; }
+  .hub-copy p { color: rgb(243 233 210 / 0.72); line-height: 1.6; }
+  .hub-palette { display: flex; gap: 0.4rem; margin: 0.25rem 0 0; padding: 0; list-style: none; }
+  .hub-palette li {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+  }
+  .hub-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: #e6c98a;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(201 162 90 / 0.4);
+  }
+  .hub-foot { margin-top: 6rem; color: rgb(243 233 210 / 0.5); font-size: 0.875rem; }
+</style>

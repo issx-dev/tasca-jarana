@@ -1,0 +1,42 @@
+---
+import JaranaSign from '../shared/JaranaSign.astro';
+import { site } from '../../data/site';
+---
+
+<header class="bar" data-bar>
+  <a class="bar-logo" href="#portal" aria-label="Tasca Jarana, inicio"><JaranaSign decorative id="bar-sign" /></a>
+  <nav class="bar-nav" aria-label="Principal">
+    <a href="#carta">Carta</a>
+    <a href="#la-casa">La casa</a>
+    <a class="bar-reserve" href="#reservar">Reservar</a>
+  </nav>
+</header>
+<div class="rbar" data-rbar>
+  <a class="rbar-call" href={site.phoneHref} aria-label={`Llamar al ${site.phone}`}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+  </a>
+  <a class="rbar-book" href="#reservar">Reservar mesa</a>
+</div>
+
+<script>
+  const bars = document.querySelectorAll<HTMLElement>('[data-bar],[data-rbar]');
+  const portal = document.getElementById('portal');
+  const exit = document.getElementById('salida');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    const past = portal ? portal.getBoundingClientRect().bottom <= vh * 1.01 : true;
+    const leaving = exit ? exit.getBoundingClientRect().top <= vh * 0.35 : false;
+    const on = past && !leaving;
+    bars.forEach((b) => b.classList.toggle('is-on', on));
+  };
+  const req = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  update();
+  window.addEventListener('load', () => setTimeout(update, 400), { once: true });
+  setTimeout(update, 1200);
+</script>

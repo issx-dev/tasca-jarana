@@ -1,0 +1,45 @@
+---
+/**
+ * The Tasca Jarana sign, vectorised from the real lit sign.
+ * Each letter is its own path (`.sign-J`, `.sign-A1`, …) so it can be ignited,
+ * flickered or drawn independently. Ids are prefixed per instance.
+ */
+import raw from '../../assets/jarana-sign.svg?raw';
+
+interface Props {
+  class?: string;
+  title?: string;
+  decorative?: boolean;
+  id?: string;
+  /** Stretch to the box (used when overlaying the photographed sign). */
+  stretch?: boolean;
+}
+
+const { class: className = '', title = 'Tasca Jarana', decorative = false, id = 'sg', stretch = false } = Astro.props;
+const prefix = `${id}-${Math.random().toString(36).slice(2, 7)}`;
+
+const svg = raw
+  .replace(/id="clip-/g, `id="${prefix}-clip-`)
+  .replace(/url\(#clip-/g, `url(#${prefix}-clip-`)
+  .replace(/ id="sign-/g, ' data-part="')
+  .replace(
+    '<svg ',
+    `<svg class="jarana-sign ${className}" ${decorative ? 'aria-hidden="true"' : `role="img" aria-label="${title}"`} preserveAspectRatio="${stretch ? 'none' : 'xMidYMid meet'}" `,
+  );
+---
+
+<Fragment set:html={svg} />
+
+<style is:global>
+  .jarana-sign {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1480 / 358;
+    overflow: visible;
+  }
+  .jarana-sign[preserveAspectRatio='none'] {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+</style>

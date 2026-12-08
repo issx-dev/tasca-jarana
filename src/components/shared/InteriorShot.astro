@@ -1,0 +1,103 @@
+---
+/**
+ * InteriorShot — you are standing inside the bar; the camera pushes into a real
+ * detail of the room (the chalkboard, the screen, the bottle shelf…) and the
+ * detail opens into a full panel (slot "panel").
+ */
+interface Props {
+  target: 'pizarra' | 'tv' | 'shelf' | 'bar' | 'taps';
+  id?: string;
+  length?: number;
+  class?: string;
+  label?: string;
+}
+const { target, id, length = 1.6, class: className = '', label } = Astro.props;
+---
+
+<section class={`shot ${className}`} id={id} data-shot data-target={target} data-length={length}>
+  <div class="shot-pin" data-shot-pin>
+    <div class="shot-frame" data-shot-frame aria-hidden="true">
+      <img src="/img/interior-1920.webp" srcset="/img/interior-1000.webp 1000w, /img/interior-1920.webp 1920w" sizes="max(100vw, 86svh)" width="1920" height="2240" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="shot-shade" aria-hidden="true"></div>
+    {label && <p class="shot-label" data-shot-label>{label}</p>}
+    <div class="shot-panel" data-shot-panel>
+      <slot name="panel" />
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .shot {
+    --shot-bg: #0b0a09;
+    position: relative;
+    background: var(--shot-bg);
+  }
+
+  .shot-pin {
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .shot-frame {
+    --W: max(100vw, 100svh * 0.857);
+    position: absolute;
+    left: calc((100vw - var(--W)) / 2);
+    top: calc((100svh - var(--W) / 0.857) / 2);
+    width: var(--W);
+    aspect-ratio: 1920 / 2240;
+    will-change: transform;
+  }
+
+  .shot-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .shot-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(110% 80% at 50% 40%, transparent 40%, rgb(0 0 0 / 0.6));
+  }
+
+  .shot-label {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1.5rem, 6vh, 4rem);
+    translate: -50% 0;
+    margin: 0;
+    color: #f6efe2;
+    font-size: 0.8125rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .shot-panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+  }
+
+  html.reduced-motion .shot-frame,
+  html.reduced-motion .shot-shade,
+  html.reduced-motion .shot-label {
+    display: none;
+  }
+  html.reduced-motion .shot-pin {
+    height: auto;
+    min-height: 0;
+  }
+  html.reduced-motion .shot-panel {
+    position: relative;
+  }
+</style>
+
+<script>
+  import { initShots } from '../../scripts/camera';
+  initShots();
+</script>

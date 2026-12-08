@@ -1,0 +1,42 @@
+---
+import type { Venue } from '../../api';
+import { hoursSummary, site } from '../../data/site';
+import Sunburst from './Sunburst.astro';
+interface Props { venue: Venue }
+const { venue } = Astro.props;
+const a = venue.address;
+---
+
+<section class="horario" id="horario" aria-labelledby="horario-title">
+  <div class="wrap">
+    <div class="horario-top">
+      <h2 id="horario-title" class="mega">Cuándo<br />y dónde</h2>
+      <p class="pill pill-lg" data-open-status data-open="false">
+        <i class="dot" aria-hidden="true"></i>
+        <b data-open-label>Mirando el reloj</b>
+        <span data-open-detail></span>
+      </p>
+    </div>
+
+    <ul class="hlist">
+      {hoursSummary.map((h) => (
+        <li class:list={['hrow', { 'is-closed': h.time === 'Cerrado' }]}>
+          <Sunburst variant="mini" />
+          <span class="hrow-day">{h.days}</span>
+          <span class="hrow-time tabular">{h.time}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="where">
+      <address>
+        {a.street}<br />{a.postalCode} {a.city}, {a.region}
+      </address>
+      <div class="where-links">
+        <a href={venue.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
+        <a href={venue.instagram} target="_blank" rel="noopener">{site.instagram}</a>
+        <a href={`tel:${venue.phone.replace(/\s/g, '')}`} class="tabular">{venue.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>

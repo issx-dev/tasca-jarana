@@ -1,0 +1,98 @@
+---
+import { hoursSummary, site } from '../../data/site';
+import Ornament from './Ornament.astro';
+---
+
+<section class="a-visit" id="visitanos" aria-labelledby="visit-title">
+  <div class="wrap a-visit-grid">
+    <div class="a-visit-head">
+      <h2 class="deco" id="visit-title">Calle Faura, 16</h2>
+      <p class="a-visit-status" data-open-status>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-open-label>Berja, Almería</span>
+        <span data-open-detail></span>
+      </p>
+    </div>
+
+    <dl class="a-hours">
+      {hoursSummary.map((h) => (
+        <div>
+          <dt>{h.days}</dt>
+          <dd class="price">{h.time}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="a-visit-links">
+      <address>
+        {site.street}<br />{site.postalCode} {site.city}, {site.region}
+      </address>
+      <a class="btn" href={site.mapsHref} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+      <a class="a-visit-link" href={site.phoneHref}>{site.phone}</a>
+      <a class="a-visit-link" href={site.instagramHref} target="_blank" rel="noopener noreferrer">{site.instagram}</a>
+    </div>
+  </div>
+  <Ornament class="a-visit-orn" />
+</section>
+
+<style>
+  .a-visit {
+    padding-block: clamp(5rem, 10vw, 8rem);
+    background: var(--night);
+    border-top: 1px solid var(--line-soft);
+  }
+  .a-visit-grid {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 960px) {
+    .a-visit-grid { grid-template-columns: 1.1fr 1fr 0.8fr; align-items: start; }
+  }
+  .a-visit-head h2 {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+  }
+  .a-visit-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    color: var(--ivory-dim);
+  }
+  .a-visit-status [data-open-label] { color: var(--ivory); }
+  .a-hours {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .a-hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .a-hours dt { color: var(--ivory-dim); }
+  .a-hours dd { margin: 0; color: var(--ivory); text-align: right; }
+  .a-visit-links {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+  .a-visit-links address {
+    font-style: normal;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+  .a-visit-link {
+    color: var(--brass-hi);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.4rem;
+  }
+  @media (hover: hover) {
+    .a-visit-link:hover { border-color: var(--brass-hi); }
+  }
+  :global(.a-visit-orn) { margin-top: clamp(4rem, 8vw, 6rem) !important; }
+</style>

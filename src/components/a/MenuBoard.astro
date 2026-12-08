@@ -1,0 +1,191 @@
+---
+import type { Menu } from '../../api';
+import Ornament from './Ornament.astro';
+interface Props {
+  menu: Menu;
+  /** Compact = QR page (no intro). */
+  compact?: boolean;
+}
+const { menu, compact = false } = Astro.props;
+const H = compact ? 'h2' : 'h3';
+---
+
+<section class:list={['a-menu', { 'is-compact': compact }]} aria-label="Carta">
+  <div class="wrap">
+    <nav class="a-menu-index" aria-label="Secciones de la carta">
+      {menu.sections.map((s) => <a href={`#m-${s.id}`}>{s.name}</a>)}
+    </nav>
+
+    <div class="a-menu-cols">
+      {menu.sections.map((section) => (
+        <section class="a-menu-section" id={`m-${section.id}`} aria-labelledby={`m-${section.id}-t`}>
+          <header>
+            <H class="deco a-menu-h" id={`m-${section.id}-t`}>{section.name}</H>
+            <p>{section.intro}</p>
+          </header>
+          <ul role="list">
+            {section.items.map((item) => (
+              <li class="a-dish">
+                <div class="a-dish-line">
+                  <span class="a-dish-name">{item.name}</span>
+                  <span class="a-dish-dots" aria-hidden="true"></span>
+                  <span class="a-dish-price price">
+                    {item.priceLabel}
+                    {item.price !== null && <span class="sr-only"> euros</span>}
+                  </span>
+                </div>
+                <p class="a-dish-desc">
+                  {item.description}
+                  {item.note && <em> · {item.note}</em>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <footer class="a-menu-foot">
+      <Ornament />
+      {menu.provisional && (
+        <p>Carta orientativa: lo de la lonja cambia cada día. Pregunta en barra por lo que ha entrado hoy. Precios en euros, IVA incluido. Información de alérgenos a disposición en barra.</p>
+      )}
+      {!compact && <a class="btn btn-ghost" href="/carta">Abrir la carta en el móvil</a>}
+    </footer>
+  </div>
+</section>
+
+<style>
+  .a-menu {
+    position: relative;
+    padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 10vw, 8rem);
+    background:
+      radial-gradient(90% 50% at 50% 0%, rgb(255 255 255 / 0.04), transparent 60%),
+      var(--slate);
+    color: var(--ivory);
+  }
+
+  .a-menu-index {
+    position: sticky;
+    top: 4.5rem;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0 auto clamp(2.5rem, 6vw, 4.5rem);
+    padding: 0.5rem;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    background: rgb(29 32 30 / 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--line-soft);
+    scrollbar-width: none;
+  }
+  .a-menu-index a {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    color: var(--ivory-dim);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .a-menu-index a:hover { color: var(--night); background: var(--brass); }
+  }
+  @media (max-width: 860px) {
+    .a-menu-index { top: 3.75rem; justify-content: flex-start; }
+  }
+
+  .a-menu-cols {
+    display: grid;
+    gap: clamp(3.5rem, 7vw, 5rem) clamp(2.5rem, 5vw, 5rem);
+  }
+  @media (min-width: 1100px) {
+    .a-menu-cols { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 720px) and (max-width: 1099px) {
+    .a-menu-cols { grid-template-columns: repeat(2, 1fr); }
+    .a-menu-section:last-child { grid-column: 1 / -1; }
+  }
+
+  .a-menu-section { scroll-margin-top: 9rem; }
+  .a-menu-section header {
+    display: grid;
+    gap: 0.5rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .a-menu-h {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    color: var(--brass-hi);
+  }
+  .a-menu-section header p {
+    color: var(--ivory-dim);
+    font-size: 0.9375rem;
+  }
+  .a-menu-section ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .a-dish {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .a-dish-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .a-dish-name {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .a-dish-dots {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted rgb(243 233 210 / 0.35);
+    translate: 0 -0.3rem;
+  }
+  .a-dish-price {
+    color: var(--brass-hi);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .a-dish-desc {
+    margin-top: 0.35rem;
+    color: var(--ivory-dim);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    max-width: 44ch;
+  }
+  .a-dish-desc em {
+    color: var(--brass);
+    font-style: normal;
+    font-size: 0.875rem;
+  }
+
+  .a-menu-foot {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    margin-top: clamp(3.5rem, 7vw, 5rem);
+    text-align: center;
+    color: var(--ivory-faint);
+    font-size: 0.875rem;
+  }
+  .a-menu-foot p { max-width: 58ch; }
+
+  .is-compact { padding-top: 1rem; }
+  .is-compact .a-menu-index { top: 0.5rem; }
+</style>

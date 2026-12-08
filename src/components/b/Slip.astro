@@ -1,0 +1,83 @@
+---
+import { site } from '../../data/site';
+---
+
+<section class="slip-sec lime" id="reservar" aria-labelledby="slip-h">
+  <div class="wrap">
+  <div class="slip-head">
+    <h2 id="slip-h" class="display slip-h">Guárdanos <em>un sitio.</em></h2>
+  <p class="slip-lead">Rellena la comanda y te abrimos WhatsApp con el mensaje escrito. Solo te queda darle a enviar.</p>
+  </div>
+
+  <form class="plate slip" data-reserve data-state="idle" novalidate>
+    <div class="slip-main">
+      <div class="slip-row">
+        <label class="slip-label" for="people">Somos</label>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Una persona menos">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>
+          </button>
+          <input id="people" name="people" type="number" inputmode="numeric" min="1" max="12" value="2" aria-label="Número de personas" />
+          <button type="button" data-step="1" aria-label="Una persona más">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+          </button>
+        </div>
+        <span class="slip-unit">personas</span>
+      </div>
+
+      <fieldset class="slip-row slip-row--col">
+        <legend class="slip-label">El día</legend>
+        <div class="chips" data-reserve-days role="radiogroup" aria-label="Día"></div>
+      </fieldset>
+
+      <fieldset class="slip-row slip-row--col">
+        <legend class="slip-label">A las</legend>
+        <div class="chips" data-reserve-times role="radiogroup" aria-label="Hora"></div>
+      </fieldset>
+
+      <div class="slip-row slip-row--col">
+        <label class="slip-label" for="rname">A nombre de</label>
+        <input id="rname" class="slip-field" name="name" type="text" autocomplete="given-name" placeholder="Tu nombre" />
+      </div>
+      <div class="slip-row slip-row--col">
+        <label class="slip-label" for="rphone">Teléfono <small>(por si hay cambios)</small></label>
+        <input id="rphone" class="slip-field" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="6xx xxx xxx" />
+      </div>
+      <div class="slip-row slip-row--col">
+        <label class="slip-label" for="rnote">Algo que debamos saber</label>
+        <textarea id="rnote" class="slip-field" name="note" rows="2" placeholder="Un carrito, una alergia, un cumpleaños…"></textarea>
+      </div>
+
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <button class="btn btn--brass slip-send" type="submit">Enviar por WhatsApp</button>
+      <p class="slip-feedback" data-reserve-feedback aria-live="polite"></p>
+    </div>
+
+    <aside class="slip-copy" aria-label="Copia del mensaje">
+      <p class="slip-copy-label">Copia para ti</p>
+      <output class="slip-preview" data-reserve-preview></output>
+      <a class="slip-wa" data-reserve-whatsapp href={site.whatsappHref} target="_blank" rel="noopener">Abrir este mensaje en WhatsApp</a>
+      <p class="slip-alt">
+        ¿Mejor de viva voz? <a href={site.phoneHref} class="tabular">Llama al {site.phone}</a>
+      </p>
+    </aside>
+  </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-reserve]').forEach((form) => {
+    const input = form.querySelector<HTMLInputElement>('input[name="people"]');
+    if (!input) return;
+    form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const next = Math.min(12, Math.max(1, (Number(input.value) || 2) + Number(b.dataset.step)));
+        if (next === Number(input.value)) return;
+        input.value = String(next);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }),
+    );
+  });
+</script>

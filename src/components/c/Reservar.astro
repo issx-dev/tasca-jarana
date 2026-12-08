@@ -1,0 +1,65 @@
+---
+import type { Venue } from '../../api';
+import Sunburst from './Sunburst.astro';
+interface Props { venue: Venue; phoneHref: string }
+const { venue, phoneHref } = Astro.props;
+---
+
+<section class="reservar" id="reservar" aria-labelledby="reservar-title">
+  <Sunburst class="reservar-sun" />
+  <div class="wrap reservar-wrap">
+    <h2 id="reservar-title" class="mega">Pide<br />mesa</h2>
+
+    <form class="rform" data-reserve data-round-form novalidate>
+      <fieldset class="rf rf-people">
+        <legend>¿Cuántos sois?</legend>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Una persona menos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+          <input type="number" name="people" value="4" min="1" max="12" inputmode="numeric" aria-label="Número de personas" class="tabular" />
+          <button type="button" data-step="1" aria-label="Una persona más"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="rf">
+        <legend>¿Qué día?</legend>
+        <div class="chips chips-days" data-reserve-days></div>
+      </fieldset>
+
+      <fieldset class="rf">
+        <legend>¿A qué hora?</legend>
+        <div class="chips chips-times" data-reserve-times></div>
+      </fieldset>
+
+      <div class="rf rf-name">
+        <label for="r-name">Nombre</label>
+        <input id="r-name" type="text" name="name" autocomplete="given-name" placeholder="¿A nombre de quién?" />
+      </div>
+
+      <div class="rf rf-note">
+        <label for="r-extra">Algo más <small>(opcional)</small></label>
+        <textarea id="r-extra" name="extra" rows="2" placeholder="Alergias, un cumpleaños, el carrito del niño…"></textarea>
+        <input type="hidden" name="note" value="" data-round-note />
+        <p class="round-line" data-round-line hidden></p>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label>No rellenar <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="rf-send">
+        <button type="submit" class="btn btn-night">Pedir mesa por WhatsApp</button>
+        <p class="feedback" data-reserve-feedback aria-live="polite"></p>
+        <details class="preview">
+          <summary>Así llega el mensaje</summary>
+          <output data-reserve-preview></output>
+          <a data-reserve-whatsapp href="#" target="_blank" rel="noopener">Abrir WhatsApp directamente</a>
+        </details>
+      </div>
+    </form>
+
+    <a class="prisa" href={phoneHref}>
+      <span class="prisa-q">¿Prisa?</span>
+      <span class="prisa-n tabular">Llama <b>{venue.phone}</b></span>
+    </a>
+  </div>
+</section>

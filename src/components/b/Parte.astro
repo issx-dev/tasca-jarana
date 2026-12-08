@@ -1,0 +1,79 @@
+---
+import type { Menu } from '../../api';
+import Print from './Print.astro';
+interface Props { menu: Menu }
+const { menu } = Astro.props;
+const names: Record<string, string> = { 'dish-chanquetes': 'Chanquetes fritos con limón', 'dish-tosta': 'Tosta de lomo en manteca', 'dish-pulpo': 'Pulpo a la brasa' };
+const imgName = (src?: string) => src?.replace(/^\/img\//, '').replace(/\.webp$/, '') as 'dish-pulpo' | undefined;
+---
+
+<section class="parte marble" id="carta" aria-labelledby="parte-h">
+  <div class="wrap">
+    <div class="parte-head">
+      <h2 id="parte-h" class="display parte-h">La carta <em>de la casa</em></h2>
+      <p class="parte-sub">Lo que hay hoy, sin adornos y con su precio al lado.{menu.provisional && <span class="parte-note"> Carta orientativa: lo del día, en la pizarra de la barra.</span>}</p>
+    </div>
+
+    <div class="plate board parte-layout">
+      <nav class="index" aria-label="Secciones de la carta" data-index>
+        <ul>
+          {menu.sections.map((s) => (
+            <li><a href={`#sec-${s.id}`} data-index-link={s.id}>{s.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="parte-body">
+        {menu.sections.map((s) => (
+          <section class="sec" id={`sec-${s.id}`} data-sec={s.id} aria-labelledby={`h-${s.id}`}>
+            <header class="sec-head rule-head">
+              <h3 class="display sec-h" id={`h-${s.id}`}>{s.name}</h3>
+              <p class="sec-intro">{s.intro}</p>
+            </header>
+            <ul class="items">
+              {s.items.map((it) => {
+                const im = imgName(it.image);
+                return (
+                  <li class={`item${im ? ' item--fig' : ''}`}>
+                    <div class="item-main">
+                      <p class="line">
+                        <span class="line-name">{it.name}</span>
+                        <span class="line-dots" aria-hidden="true"></span>
+                        <span class="line-price tabular">{it.priceLabel}</span>
+                      </p>
+                      <p class="line-desc">{it.description}</p>
+                      {it.note && <p class="line-note">{it.note}</p>}
+                    </div>
+                    {im && <Print name={im} alt={names[im] ?? it.name} ratio="1 / 1.1" sizes="110px" class="item-print" />}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-index-link]'));
+  const secs = Array.from(document.querySelectorAll<HTMLElement>('[data-sec]'));
+  const nav = document.querySelector<HTMLElement>('[data-index]');
+  if (links.length && 'IntersectionObserver' in window) {
+    const set = (id: string) => {
+      links.forEach((l) => {
+        const on = l.dataset.indexLink === id;
+        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+        if (on && nav && nav.scrollWidth > nav.clientWidth) {
+          nav.scrollTo({ left: l.offsetLeft - 16, behavior: 'auto' });
+        }
+      });
+    };
+    const io = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (vis) set((vis.target as HTMLElement).dataset.sec!);
+    }, { rootMargin: '-25% 0px -60% 0px' });
+    secs.forEach((s) => io.observe(s));
+  }
+</script>
