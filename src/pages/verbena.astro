@@ -1,0 +1,119 @@
+---
+import '@fontsource-variable/big-shoulders-display';
+import '@fontsource-variable/jost';
+import '../styles/c.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DoorPortal from '../components/shared/DoorPortal.astro';
+import InteriorShot from '../components/shared/InteriorShot.astro';
+import DoorExit from '../components/shared/DoorExit.astro';
+import JaranaSign from '../components/shared/JaranaSign.astro';
+import DesignSwitcher from '../components/shared/DesignSwitcher.astro';
+import Sunburst from '../components/c/Sunburst.astro';
+import Divider from '../components/c/Divider.astro';
+import RoundBuilder from '../components/c/RoundBuilder.astro';
+import Ambiente from '../components/c/Ambiente.astro';
+import Posters from '../components/c/Posters.astro';
+import Reservar from '../components/c/Reservar.astro';
+import Horario from '../components/c/Horario.astro';
+import { api } from '../api';
+import { site } from '../data/site';
+
+const [menu, venue] = await Promise.all([api().menu(), api().venue()]);
+const phrases = ['La caña bien tirada', 'Pescaíto de la lonja', 'Vermut de grifo', 'Sobremesa sin prisa'];
+---
+
+<BaseLayout design="c" title="Tasca Jarana — Hoy toca Jarana · Berja" themeColor="#0c0b0a">
+  <a class="skip-link" href="#ronda">Saltar a la carta</a>
+
+  <DoorPortal length={3.6} cue="Pasa, que está abierto">
+    <div slot="arrival" class="hero">
+      <div class="hero-in">
+        <p class="pill" data-arrive data-open-status data-open="false">
+          <i class="dot" aria-hidden="true"></i>
+          <b data-open-label>Mirando el reloj</b>
+          <span data-open-detail></span>
+        </p>
+        <h1 class="hero-title" data-arrive data-fit>
+          <span class="hline">Hoy toca</span> <span class="hline hline-b">Jarana</span>
+        </h1>
+        <div class="hero-cta" data-arrive>
+          <a class="btn btn-hot" href="#reservar">Reservar mesa</a>
+          <a class="btn btn-line" href="#ronda">La carta</a>
+          <p class="hero-where">{site.street}, {site.city}</p>
+        </div>
+      </div>
+    </div>
+  </DoorPortal>
+
+  <header class="cnav" data-cnav>
+    <a class="cnav-logo" href="#portal" aria-label="Tasca Jarana, volver arriba"><JaranaSign decorative id="nav" /></a>
+    <nav class="cnav-links" aria-label="Principal">
+      <a href="#ronda">La ronda</a>
+      <a href="#ambiente">Ambiente</a>
+      <a href="#horario">Horario</a>
+    </nav>
+    <a class="cnav-cta" href="#reservar">Reservar</a>
+  </header>
+
+  <nav class="cbar" data-cbar aria-label="Acciones rápidas">
+    <a class="cbar-call" href={site.phoneHref}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" /></svg>
+      Llamar
+    </a>
+    <a class="cbar-book" href="#reservar">Reservar</a>
+  </nav>
+
+  <main id="main">
+    <section class="marquee" data-marquee aria-label="La casa en cuatro frases">
+      <div class="marquee-track" data-marquee-track>
+        {[0, 1].map((n) => (
+          <ul class="marquee-set" aria-hidden={n === 1 ? 'true' : undefined}>
+            {phrases.map((p, i) => (
+              <li class:list={{ 'is-out': i % 2 === 1 }}>
+                <span>{p}</span><Sunburst variant="mini" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </section>
+
+    <RoundBuilder menu={menu} />
+
+    <InteriorShot target="tv" label="En pantalla" length={1.8} id="ambiente">
+      <Ambiente slot="panel" />
+    </InteriorShot>
+
+    <div class="afterglow">
+      <Divider />
+      <p class="afterglow-text">Aquí se viene a quedarse un rato.</p>
+    </div>
+
+    <Posters menu={menu} />
+
+    <Reservar venue={venue} phoneHref={site.phoneHref} />
+    <Horario venue={venue} />
+  </main>
+
+  <DoorExit>
+    <div class="bye">
+      <p class="bye-big" data-exit-message>Mañana más</p>
+      <p class="bye-status pill" data-exit-message><i class="dot" aria-hidden="true"></i><span data-exit-status></span></p>
+      <p class="bye-sub" data-exit-message>{site.street} · {site.city}</p>
+    </div>
+  </DoorExit>
+
+  <footer class="cfoot">
+    <JaranaSign class="cfoot-logo" id="foot" />
+    <p>{site.street}, {site.postalCode} {site.city} · <a href={site.phoneHref} class="tabular">{site.phone}</a> · <a href={site.instagramHref} target="_blank" rel="noopener">{site.instagram}</a></p>
+    <p class="cfoot-fine">Carta orientativa, pregunta en barra por el día.</p>
+  </footer>
+
+  <DesignSwitcher current="c" />
+
+  <script>
+    import '../scripts/status';
+    import '../scripts/reserve';
+    import '../scripts/c-verbena';
+  </script>
+</BaseLayout>
